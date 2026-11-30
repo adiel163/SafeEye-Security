@@ -1,0 +1,38 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# testing
+/coverage
+
+# next.js build artifacts
+/.next/
+/out/
+
+# production
+/build
+
+# debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# local environment and secret files
+.env
+.env*.local
+.env.development
+.env.test
+.env.production
+*.pem
+*.key
+credentials.json
+
+# vercel
+.vercel
+
+# OS metadata
+.DS_Store
+Thumbs.db
