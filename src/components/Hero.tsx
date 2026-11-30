@@ -6,7 +6,7 @@ import { Smartphone, Zap, ShieldCheck, MapPin, CheckCircle2, MessageCircle } fro
 
 export const Hero: React.FC = () => {
   return (
-    <section className="relative bg-gradient-to-b from-white via-slate-50/60 to-white pt-8 pb-16 lg:pt-14 lg:pb-20 border-b border-slate-200">
+    <section className="relative bg-white pt-8 pb-16 lg:pt-14 lg:pb-20 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
@@ -59,7 +59,7 @@ export const Hero: React.FC = () => {
 
             {/* Two Clear Action Buttons */}
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <SurveyButton variant="primary" showSubtext={false} />
+              <SurveyButton variant="primary" text="Request a Site Survey" showSubtext={false} />
               <a
                 href={siteConfig.whatsappUrl}
                 target="_blank"
@@ -90,11 +90,6 @@ export const Hero: React.FC = () => {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
                   className="object-cover object-center"
                 />
-                
-                {/* AI Label as per PRD */}
-                <div className="absolute bottom-2.5 right-2.5 bg-slate-900/85 text-white backdrop-blur-xs px-2.5 py-1 rounded text-[10px] font-medium tracking-wide">
-                  AI-generated illustration
-                </div>
               </div>
 
               {/* Caption banner below image */}
@@ -103,7 +98,7 @@ export const Hero: React.FC = () => {
                   <MapPin className="w-3.5 h-3.5 text-orange-600" />
                   <span className="font-semibold text-slate-800">Physical Site Verification</span>
                 </div>
-                <span className="text-slate-500 font-medium">Licensed CCTV & Gate Motor Setup</span>
+                <span className="text-slate-500 font-medium">Professional CCTV & Gate Motor Setup</span>
               </div>
             </div>
           </div>

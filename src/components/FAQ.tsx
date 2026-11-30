@@ -86,7 +86,7 @@ export const FAQ: React.FC = () => {
             </p>
           </div>
           <div className="shrink-0">
-            <SurveyButton variant="header" text="Book Site Survey" />
+            <SurveyButton variant="primary" text="Request a Site Survey" />
           </div>
         </div>
 

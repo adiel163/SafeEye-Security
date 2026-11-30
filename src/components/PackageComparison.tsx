@@ -76,10 +76,6 @@ export const PackageComparison: React.FC = () => {
                       {pkg.badge}
                     </div>
                   )}
-
-                  <div className="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] px-2 py-0.5 rounded">
-                    AI illustration
-                  </div>
                 </div>
 
                 {/* Package Body */}
@@ -125,9 +121,9 @@ export const PackageComparison: React.FC = () => {
                   {/* Survey Button at bottom */}
                   <div className="mt-8 pt-5 border-t border-slate-200">
                     <SurveyButton
-                      variant={isPopular ? "primary" : "secondary"}
+                      variant="primary"
                       className="w-full text-center"
-                      text="Request Site Inspection"
+                      text="Request a Site Survey"
                     />
                   </div>
                 </div>

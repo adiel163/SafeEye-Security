@@ -56,7 +56,7 @@ export const Location: React.FC = () => {
 
             {/* Action Buttons */}
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <SurveyButton variant="primary" text="Request Site Inspection" showSubtext={false} />
+              <SurveyButton variant="primary" text="Request a Site Survey" showSubtext={false} />
               <SurveyButton variant="whatsapp" text="Inquire via WhatsApp" />
             </div>
           </div>
@@ -99,7 +99,7 @@ export const Location: React.FC = () => {
                   Need a technician to inspect your compound this week?
                 </p>
                 <div className="mt-3 flex justify-center">
-                  <SurveyButton variant="header" text="Book Survey Now" />
+                  <SurveyButton variant="primary" text="Request a Site Survey" />
                 </div>
               </div>
             </div>

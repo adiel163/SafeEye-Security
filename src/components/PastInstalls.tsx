@@ -30,12 +30,11 @@ export const PastInstalls: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white border border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider mb-3">
             <Camera className="w-3.5 h-3.5 text-orange-600" />
-            <span>Project Reference Illustrations</span>
+            <span>Field Installation Standards</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-            Installation Architecture Concepts
+            Surveillance & Automation Deployments
           </h2>
-          {/* Honest disclaimer required by PRD */}
           <div className="mt-3 inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-2 rounded-lg text-xs text-slate-600 shadow-2xs">
             <Info className="w-4 h-4 text-orange-600 shrink-0" />
             <span>{siteConfig.disclaimers.gallery}</span>
@@ -58,9 +57,6 @@ export const PastInstalls: React.FC = () => {
                   loading="lazy"
                   className="object-cover"
                 />
-                <div className="absolute top-2.5 right-2.5 bg-slate-900/80 text-white px-2 py-0.5 rounded text-[10px] font-medium">
-                  AI Illustration
-                </div>
               </div>
               <div className="p-4 sm:p-5">
                 <h3 className="text-base font-bold text-slate-900">

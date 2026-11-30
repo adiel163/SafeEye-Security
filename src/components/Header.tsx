@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { siteConfig } from "@/data/site";
 import { SurveyButton } from "./SurveyButton";
-import { Shield, Menu, X, MapPin, Clock, MessageCircle } from "lucide-react";
+import { Shield, Menu, X, MessageCircle } from "lucide-react";
 
 export const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -17,29 +17,7 @@ export const Header: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 w-full transition-all bg-white border-b border-slate-200">
-      {/* Top Corporate Trust Bar */}
-      <div className="bg-slate-900 text-slate-300 text-xs py-2 px-4 sm:px-6 lg:px-8 hidden sm:block border-b border-slate-800">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-slate-300">
-              <MapPin className="w-3.5 h-3.5 text-orange-500" />
-              <span>Base: Ikpoba Hill, Benin City, Edo State</span>
-            </span>
-            <span className="text-slate-600">•</span>
-            <span className="text-slate-400">Serving Homes, Retail Stores & Churches</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-slate-400">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
-              <span>Mon – Sat: 8:00 AM – 6:00 PM</span>
-            </span>
-            <span className="text-slate-600">•</span>
-            <span className="text-orange-400 font-semibold">Zero Online Guesswork — In-Person Site Visits</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Navbar */}
+      {/* Main Navbar sits flush at the very top */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo & Brand */}
@@ -84,12 +62,12 @@ export const Header: React.FC = () => {
               <MessageCircle className="w-4 h-4 text-emerald-600" />
               <span>WhatsApp</span>
             </a>
-            <SurveyButton variant="header" />
+            <SurveyButton variant="primary" text="Request a Site Survey" />
           </div>
 
           {/* Mobile Menu Toggle */}
           <div className="flex md:hidden items-center gap-2">
-            <SurveyButton variant="header" />
+            <SurveyButton variant="primary" text="Request a Site Survey" />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="p-2 text-slate-700 hover:text-slate-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 border border-slate-200"
@@ -127,7 +105,7 @@ export const Header: React.FC = () => {
               <MessageCircle className="w-4 h-4 text-emerald-600" />
               <span>Chat on WhatsApp</span>
             </a>
-            <SurveyButton variant="primary" className="w-full text-center" showSubtext={true} />
+            <SurveyButton variant="primary" className="w-full text-center" text="Request a Site Survey" showSubtext={false} />
           </div>
         </div>
       )}

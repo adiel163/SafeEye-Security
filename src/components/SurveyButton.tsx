@@ -26,9 +26,9 @@ export const SurveyButton: React.FC<SurveyButtonProps> = ({
     primary:
       "bg-orange-600 hover:bg-orange-700 text-white px-6 py-3.5 shadow-sm hover:shadow focus:ring-orange-200 border border-orange-600",
     header:
-      "bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-sm focus:ring-orange-200 border border-orange-600",
+      "bg-orange-600 hover:bg-orange-700 text-white px-5 py-2.5 shadow-sm hover:shadow focus:ring-orange-200 border border-orange-600",
     secondary:
-      "bg-white hover:bg-slate-50 text-slate-800 px-5 py-3.5 border border-slate-300 shadow-sm hover:border-slate-400 focus:ring-slate-100",
+      "bg-orange-600 hover:bg-orange-700 text-white px-6 py-3.5 shadow-sm hover:shadow focus:ring-orange-200 border border-orange-600",
     whatsapp:
       "bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3.5 shadow-sm hover:shadow focus:ring-emerald-200 border border-emerald-600",
   };

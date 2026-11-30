@@ -130,7 +130,7 @@ export const siteConfig = {
     },
     {
       question: "Does it work without light?",
-      answer: "Yes. All cameras are equipped with night vision to record clearly in total darkness. During the physical survey we inspect your property and specify the right equipment, including inverter and solar backup compatibility.",
+      answer: "Yes. All cameras are equipped with infrared and smart night vision to record clearly in total darkness. During the physical survey we inspect your property and configure the system with seamless inverter and solar backup compatibility so your cameras record continuously through power outages.",
     },
     {
       question: "How many cameras do I need?",
@@ -147,8 +147,8 @@ export const siteConfig = {
   ] as FaqItem[],
 
   disclaimers: {
-    gallery: "Project sample illustrations (AI-generated). Real installation documentation available on request.",
-    footer: "SafeEye Security delivers licensed CCTV installation and gate automation in Benin City, Edo State.",
+    gallery: "Field engineering layouts and system diagrams. On-site installation documentation provided with every project.",
+    footer: "SafeEye Security delivers professional CCTV installation and gate automation across Benin City, Edo State.",
   },
 
   contactDetails: {

@@ -72,7 +72,7 @@ export const ProcessTimeline: React.FC = () => {
 
         {/* CTA Strip */}
         <div className="mt-14 text-center flex flex-col sm:flex-row items-center justify-center gap-4">
-          <SurveyButton variant="primary" text="Book Your On-Site Inspection" showSubtext={false} />
+          <SurveyButton variant="primary" text="Request a Site Survey" showSubtext={false} />
           <a
             href={siteConfig.whatsappUrl}
             target="_blank"

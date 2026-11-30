@@ -1,11 +1,48 @@
 import React from "react";
 import { siteConfig } from "@/data/site";
-import { Shield, MessageCircle } from "lucide-react";
+import { Shield, MessageCircle, MapPin, Clock, Users, ClipboardCheck } from "lucide-react";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-slate-900 border-t border-slate-800 text-slate-400 pt-14 pb-24 sm:pb-16">
+    <footer className="bg-slate-900 border-t border-slate-800 text-slate-400 pt-12 pb-24 sm:pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Operations & Field Dispatch Info Bar */}
+        <div className="mb-10 pb-8 border-b border-slate-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="flex items-start gap-3 p-3.5 rounded-lg bg-slate-800/60 border border-slate-800">
+              <MapPin className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
+              <div>
+                <p className="text-xs font-bold text-white">Operations Base</p>
+                <p className="text-xs text-slate-300 mt-0.5">Ikpoba Hill, Benin City, Edo State</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 p-3.5 rounded-lg bg-slate-800/60 border border-slate-800">
+              <Users className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
+              <div>
+                <p className="text-xs font-bold text-white">Target Clients</p>
+                <p className="text-xs text-slate-300 mt-0.5">Serving Homes, Retail Stores & Churches</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 p-3.5 rounded-lg bg-slate-800/60 border border-slate-800">
+              <Clock className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
+              <div>
+                <p className="text-xs font-bold text-white">Operating Hours</p>
+                <p className="text-xs text-slate-300 mt-0.5">Mon – Sat: 8:00 AM – 6:00 PM</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 p-3.5 rounded-lg bg-slate-800/60 border border-slate-800">
+              <ClipboardCheck className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
+              <div>
+                <p className="text-xs font-bold text-orange-400">Zero Online Guesswork</p>
+                <p className="text-xs text-slate-300 mt-0.5">In-Person Physical Site Visits</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
           
           {/* Brand Info */}
@@ -40,7 +77,7 @@ export const Footer: React.FC = () => {
                 <a href="#faq" className="hover:text-orange-400 transition">Frequently Asked Questions</a>
               </li>
               <li>
-                <a href="#past-installs" className="hover:text-orange-400 transition">Sample Concepts</a>
+                <a href="#past-installs" className="hover:text-orange-400 transition">Field Deployments</a>
               </li>
               <li>
                 <a href="#location" className="hover:text-orange-400 transition">Benin City Coverage</a>
