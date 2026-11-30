@@ -2,13 +2,14 @@
 
 import React from "react";
 import { siteConfig } from "@/data/site";
-import { ArrowRight, ClipboardCheck } from "lucide-react";
+import { ArrowRight, ClipboardCheck, MessageCircle } from "lucide-react";
 
 interface SurveyButtonProps {
-  variant?: "primary" | "header" | "secondary";
+  variant?: "primary" | "header" | "secondary" | "whatsapp";
   className?: string;
   showSubtext?: boolean;
   onClick?: () => void;
+  text?: string;
 }
 
 export const SurveyButton: React.FC<SurveyButtonProps> = ({
@@ -16,28 +17,44 @@ export const SurveyButton: React.FC<SurveyButtonProps> = ({
   className = "",
   showSubtext = false,
   onClick,
+  text,
 }) => {
   const baseClasses =
-    "inline-flex items-center justify-center font-bold rounded-xl transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none focus:ring-4 active:scale-[0.98] cursor-pointer";
+    "inline-flex items-center justify-center font-bold rounded-lg transition-all duration-200 focus:outline-none focus:ring-4 active:scale-[0.98] cursor-pointer text-sm sm:text-base";
 
   const variantClasses = {
     primary:
-      "bg-orange-600 hover:bg-orange-500 text-white px-7 py-4 text-base sm:text-lg focus:ring-orange-300 border border-orange-500 shadow-orange-950/40",
+      "bg-orange-600 hover:bg-orange-700 text-white px-6 py-3.5 shadow-sm hover:shadow focus:ring-orange-200 border border-orange-600",
     header:
-      "bg-orange-600 hover:bg-orange-500 text-white px-4 py-2 text-sm sm:text-base focus:ring-orange-300",
+      "bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 text-sm focus:ring-orange-200 border border-orange-600",
     secondary:
-      "bg-navy-800 hover:bg-navy-700 text-white px-6 py-3.5 text-base border border-navy-600 focus:ring-navy-400",
+      "bg-white hover:bg-slate-50 text-slate-800 px-5 py-3.5 border border-slate-300 shadow-sm hover:border-slate-400 focus:ring-slate-100",
+    whatsapp:
+      "bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3.5 shadow-sm hover:shadow focus:ring-emerald-200 border border-emerald-600",
   };
 
+  if (variant === "whatsapp") {
+    return (
+      <a
+        href={siteConfig.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp with SafeEye Security Benin City"
+        className={`${baseClasses} ${variantClasses.whatsapp} ${className}`}
+      >
+        <MessageCircle className="w-4 h-4 mr-2" />
+        <span>{text || siteConfig.whatsappButtonText}</span>
+      </a>
+    );
+  }
+
   const handleClick = (e: React.MouseEvent) => {
-    // If an onClick handler is passed, or by default trigger the survey modal
     if (onClick) {
       e.preventDefault();
       onClick();
       return;
     }
 
-    // Check if we should open modal or external link
     if (typeof window !== "undefined") {
       e.preventDefault();
       window.dispatchEvent(new CustomEvent("open-survey-modal"));
@@ -49,15 +66,15 @@ export const SurveyButton: React.FC<SurveyButtonProps> = ({
       <a
         href={siteConfig.surveyFormUrl}
         onClick={handleClick}
-        aria-label={`${siteConfig.buttonText} - Enquire for on-site assessment`}
+        aria-label={`${text || siteConfig.buttonText} - Enquire for on-site assessment`}
         className={`${baseClasses} ${variantClasses[variant]} ${className}`}
       >
-        <ClipboardCheck className="w-5 h-5 mr-2.5 text-orange-200 group-hover:scale-110 transition-transform" />
-        <span>{siteConfig.buttonText}</span>
-        <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+        <ClipboardCheck className="w-4 h-4 mr-2 text-orange-200" />
+        <span>{text || siteConfig.buttonText}</span>
+        <ArrowRight className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-0.5" />
       </a>
       {showSubtext && (
-        <span className="text-xs text-slate-400 mt-2 font-medium tracking-wide">
+        <span className="text-xs text-slate-500 mt-2 font-medium">
           ⚡ {siteConfig.enquireNotice}
         </span>
       )}

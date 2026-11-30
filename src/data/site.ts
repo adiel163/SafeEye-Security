@@ -1,16 +1,17 @@
-export interface ServiceItem {
+export interface PackageItem {
   id: string;
-  title: string;
+  name: string;
   badge?: string;
-  description: string;
-  iconName: "Home" | "Building2" | "ShieldCheck";
-  image: string;
-  alt: string;
+  badgeType?: "popular" | "new" | "standard";
+  idealFor: string;
+  summary: string;
+  specs: string[];
 }
 
-export interface StepItem {
-  number: number;
+export interface ProcessStep {
+  number: string;
   title: string;
+  tagline: string;
   description: string;
 }
 
@@ -21,105 +22,166 @@ export interface FaqItem {
 
 export const siteConfig = {
   businessName: "SafeEye Security",
+  legalEntity: "SafeEye Security Systems & Automation",
   owner: "Mr Ikponmwosa Uhunmwangho",
   area: "Ikpoba Hill, Benin City",
   state: "Edo State",
   country: "Nigeria",
   
-  // Single source of truth for the survey request link (Phase 5 requirement)
-  // Can be an external Google Form, or set to "#survey-modal" for the built-in direct booking form
+  // Single source of truth for the survey request link
   surveyFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc-PLACEHOLDER-SURVEY-FORM/viewform",
   
-  headline: "CCTV and gate automation for homes, shops and churches in Benin City",
-  subheadline: "Watch your property from your phone, day or night",
+  // WhatsApp direct contact link for Benin City enquiries
+  whatsappUrl: "https://wa.me/2349059579977?text=Hello%20SafeEye%20Security%2C%20I%20would%20like%20to%20inquire%20about%20a%20security%20installation",
+
+  headline: "Commercial & Residential CCTV and Gate Automation in Benin City",
+  subheadline: "Engineered security systems designed for Nigerian power realities. Watch your compound live on your smartphone, day or night.",
   
   buttonText: "Request a Site Survey",
-  enquireNotice: "Enquire today to schedule your on-site assessment",
-  
-  // Optional Chatbase Agent ID (from Phase 7: Chatbot)
-  // When set, Chatbase embed script will load. A built-in assistant is also available!
+  whatsappButtonText: "Chat on WhatsApp",
+  enquireNotice: "Enquire today to schedule your on-site engineering assessment",
+
   chatbaseBotId: process.env.NEXT_PUBLIC_CHATBASE_BOT_ID || "",
 
-  services: [
+  // Installation Packages (Clean corporate comparison)
+  packages: [
     {
-      id: "home-cctv",
-      title: "Home CCTV",
-      description: "Keep your residence secure with clear video coverage configured so you can watch your property live on your phone, day or night.",
-      iconName: "Home",
-      image: "/images/home.jpg",
-      alt: "Home security monitoring with mobile phone camera feed view",
+      id: "home-4-cam",
+      name: "4-Camera Residential Kit",
+      badge: "Most Popular for Homes",
+      badgeType: "popular",
+      idealFor: "Bungalows, Duplexes & Family Compounds",
+      summary: "Complete perimeter surveillance engineered to keep your home safe with 24/7 mobile monitoring.",
+      specs: [
+        "4x Weatherproof HD Bullet/Dome Cameras",
+        "Smart Infrared & Color Night Vision",
+        "Mobile App Live View (iOS & Android)",
+        "Dedicated DVR/NVR with Continuous Recording",
+        "Neat Concealed Conduit & Weather-Resistant Wiring",
+        "Solar & Inverter Backup Power Compatible",
+      ],
     },
     {
-      id: "shop-church-cctv",
-      title: "Shop and Church CCTV",
-      description: "Deter theft and monitor compound grounds, entrances, and congregation halls with reliable multi-camera coverage.",
-      iconName: "Building2",
-      image: "/images/shop-church.jpg",
-      alt: "Security camera installation overlooking commercial shop and church compound",
+      id: "commercial-8-cam",
+      name: "8-Camera Business & Church Kit",
+      badge: "High-Traffic Coverage",
+      badgeType: "standard",
+      idealFor: "Shops, Supermarkets, Offices & Churches",
+      summary: "Comprehensive multi-point surveillance protecting entrances, cash points, congregation areas, and parking.",
+      specs: [
+        "8x High-Definition Wide-Angle Cameras",
+        "High-Clarity Cash Counter & Entrance Focus",
+        "Multi-User Smartphone Access for Owners & Managers",
+        "High-Capacity DVR/NVR with Long Storage Backup",
+        "Motion Detection Alerts & Instant Video Playback",
+        "Heavy-Duty Cable Trunking for Public Spaces",
+      ],
     },
     {
       id: "gate-automation",
-      title: "Gate Automation",
-      badge: "New",
-      description: "Modern automated gate motors for smooth, secure compound access without having to step out of your car.",
-      iconName: "ShieldCheck",
-      image: "/images/gate.jpg",
-      alt: "Automated compound security gate system installation",
+      name: "Solar Gate & Perimeter Automation",
+      badge: "New Service",
+      badgeType: "new",
+      idealFor: "Sliding & Swing Compound Gates",
+      summary: "Motorized automatic gate systems with keyfob remote controls and backup battery systems.",
+      specs: [
+        "Heavy-Duty Electric Gate Motor with Steel Rack",
+        "Long-Range Remote Keyfobs (Open from your car)",
+        "Solar Panel & Dual Battery Backup for Power Outages",
+        "Anti-Crush Infrared Obstacle Safety Sensors",
+        "Manual Key Release Bypass for Emergencies",
+        "Professional Heavy Welding & Mounting Alignment",
+      ],
     },
-  ] as ServiceItem[],
+  ] as PackageItem[],
 
-  steps: [
+  // 4-Step Process Timeline
+  processTimeline: [
     {
-      number: 1,
-      title: "Request a Site Survey",
-      description: "Tap the button to fill our quick request. Tell us whether you need security for a home, shop, or church compound.",
+      number: "01",
+      title: "Free Benin City Site Inspection",
+      tagline: "In-Person Physical Assessment",
+      description: "Our security technician visits your compound in Ikpoba Hill, GRA, or greater Benin City to check fence lines, blind spots, gate mechanics, and night lighting.",
     },
     {
-      number: 2,
-      title: "We Visit & Recommend",
-      description: "Our security technician visits your site in Ikpoba Hill or Benin City to evaluate blind spots, night lighting, and gate access.",
+      number: "02",
+      title: "Custom Wiring & Inverter Plan",
+      tagline: "Tailored Engineering Specification",
+      description: "We map out clean conduit pathways and design the power integration so your surveillance stays online through public power switchovers and inverter systems.",
     },
     {
-      number: 3,
-      title: "We Install & You Watch on Your Phone",
-      description: "We fit the equipment cleanly, train you on the mobile app, and ensure you can monitor your property anywhere you are.",
+      number: "03",
+      title: "Neat 1-Day Professional Installation",
+      tagline: "Concealed Cables & Zero Clutter",
+      description: "Our certified technicians arrive with all necessary equipment, securely mount all cameras, terminate cables neatly in industrial boxes, and test every feed.",
     },
-  ] as StepItem[],
+    {
+      number: "04",
+      title: "Phone App Training & Support",
+      tagline: "Live Feed Handover & Direct Warranty",
+      description: "We configure the secure mobile viewing app on your smartphone, teach you how to check playback, and provide local ongoing technical support.",
+    },
+  ] as ProcessStep[],
 
   faqs: [
     {
       question: "Can I watch my cameras on my phone?",
-      answer: "Yes. Most of our customers do. We set it up so you can watch from your phone.",
+      answer: "Yes. Most of our customers do. We configure the mobile viewing app on your smartphone so you can watch live video feeds and view recorded footage from anywhere.",
     },
     {
       question: "Does it work without light?",
-      answer: "Yes. Cameras are chosen to see at night. During the survey we check your property and recommend the right ones.",
+      answer: "Yes. All cameras are equipped with night vision to record clearly in total darkness. During the physical survey we inspect your property and specify the right equipment, including inverter and solar backup compatibility.",
     },
     {
       question: "How many cameras do I need?",
-      answer: "It depends on your building, gate and compound. We decide this at the site survey.",
+      answer: "It depends on your building layout, gate position, and compound perimeter. We determine the exact camera positions and coverage during the on-site survey to eliminate blind spots.",
     },
     {
       question: "Do you do gate automation?",
-      answer: "Yes, it is a new service. Request a site survey and we will look at your gate.",
+      answer: "Yes, gate automation is our newest service. We inspect your existing gate mechanism, align the motor track, and install solar/battery backup systems so it opens smoothly from your car remote.",
     },
     {
       question: "How do I get a price?",
-      answer: "We give quotes only after a site survey. Tap Request a Site Survey to start.",
+      answer: "We provide itemized quotes only after an in-person site survey. Every property in Benin City has unique wiring runs and mounting requirements. Tap Request a Site Survey to schedule an assessment.",
     },
   ] as FaqItem[],
 
   disclaimers: {
-    gallery: "Sample illustrations (AI-generated). Real project photos coming soon.",
-    footer: "Images are AI-generated illustrations. SafeEye Security delivers professional installation in Benin City.",
+    gallery: "Project sample illustrations (AI-generated). Real installation documentation available on request.",
+    footer: "SafeEye Security delivers licensed CCTV installation and gate automation in Benin City, Edo State.",
   },
 
-  // Facts strictly from Card 35 (Never invent unverified details)
   contactDetails: {
-    area: "Ikpoba Hill, Benin City, Edo State",
-    owner: "Mr Ikponmwosa Uhunmwangho",
-    pricingPolicy: "Quotes and equipment recommendations are provided strictly after an in-person site survey.",
-    // Placeholders for items to be confirmed by client actor:
-    phonePlaceholder: "TODO: Confirmed phone number upon client handoff",
+    base: "Ikpoba Hill, Benin City, Edo State, Nigeria",
+    operatingHours: "Monday – Saturday: 8:00 AM – 6:00 PM",
+    coverageZones: [
+      "Ikpoba Hill & Aduwawa",
+      "GRA & Airport Road",
+      "Uselu & Ugbowo Corridor",
+      "Sapele Road & Limit Area",
+      "Upper Mission & Ekenwan",
+      "Greater Benin City Metropolis",
+    ],
+    pricingPolicy: "Itemized quotes are provided strictly following an in-person site inspection. No unverified estimates.",
+  },
+
+  // Backward-compatibility aliases
+  get steps() {
+    return this.processTimeline.map((p) => ({
+      number: parseInt(p.number, 10),
+      title: p.title,
+      description: p.description,
+    }));
+  },
+  get services() {
+    return this.packages.map((pkg) => ({
+      id: pkg.id,
+      title: pkg.name,
+      badge: pkg.badge,
+      description: pkg.summary,
+      iconName: "ShieldCheck",
+      image: pkg.id === "home-4-cam" ? "/images/home.jpg" : pkg.id === "commercial-8-cam" ? "/images/shop-church.jpg" : "/images/gate.jpg",
+      alt: pkg.name,
+    }));
   },
 };

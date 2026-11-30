@@ -40,25 +40,25 @@ export default function SurveysPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-navy-950 text-slate-100 p-4 sm:p-8">
+    <div className="min-h-screen bg-slate-50 text-slate-800 p-4 sm:p-8">
       <div className="max-w-6xl mx-auto space-y-6">
         
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-navy-800 pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6 bg-white p-6 rounded-xl border">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="p-2 bg-navy-900 hover:bg-navy-800 text-slate-300 rounded-lg transition border border-navy-700"
+              className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition border border-slate-200"
               title="Back to Landing Page"
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
-              <h1 className="text-2xl font-black text-white flex items-center gap-2">
-                <Shield className="w-6 h-6 text-orange-500" />
+              <h1 className="text-2xl font-black text-slate-900 flex items-center gap-2">
+                <Shield className="w-6 h-6 text-orange-600" />
                 SafeEye Survey Enquiries
               </h1>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 Incoming site assessment requests for Benin City & Ikpoba Hill
               </p>
             </div>
@@ -68,14 +68,14 @@ export default function SurveysPage() {
             <button
               onClick={fetchSurveys}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-navy-800 hover:bg-navy-700 text-xs font-semibold rounded-lg border border-navy-700 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-slate-50 text-xs font-semibold rounded-lg border border-slate-300 transition cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
               Refresh
             </button>
             <Link
               href="/"
-              className="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold rounded-lg transition"
+              className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-lg transition"
             >
               View Landing Page
             </Link>
@@ -84,28 +84,28 @@ export default function SurveysPage() {
 
         {/* Overview Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-navy-900 border border-navy-800 p-4 rounded-xl">
-            <p className="text-xs text-slate-400 font-medium">Total Received</p>
-            <p className="text-2xl font-black text-white mt-1">{surveys.length}</p>
+          <div className="bg-white border border-slate-200 p-5 rounded-xl shadow-xs">
+            <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">Total Received</p>
+            <p className="text-3xl font-black text-slate-900 mt-1">{surveys.length}</p>
           </div>
-          <div className="bg-navy-900 border border-navy-800 p-4 rounded-xl">
-            <p className="text-xs text-slate-400 font-medium">Status</p>
-            <p className="text-2xl font-black text-orange-400 mt-1">Pending Visits</p>
+          <div className="bg-white border border-slate-200 p-5 rounded-xl shadow-xs">
+            <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">Current Status</p>
+            <p className="text-xl font-black text-orange-600 mt-1">Pending Visits</p>
           </div>
-          <div className="bg-navy-900 border border-navy-800 p-4 rounded-xl">
-            <p className="text-xs text-slate-400 font-medium">Pricing Rule</p>
-            <p className="text-sm font-bold text-slate-200 mt-1">Quotes given after site survey only</p>
+          <div className="bg-white border border-slate-200 p-5 rounded-xl shadow-xs">
+            <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">Pricing Policy</p>
+            <p className="text-sm font-bold text-slate-800 mt-1">Quotes given after site survey only</p>
           </div>
         </div>
 
         {/* Survey Cards */}
         {loading ? (
-          <div className="text-center py-16 text-slate-400 text-sm">Loading survey requests...</div>
+          <div className="text-center py-16 text-slate-500 text-sm">Loading survey requests...</div>
         ) : surveys.length === 0 ? (
-          <div className="text-center py-16 bg-navy-900 border border-navy-800 rounded-2xl p-8">
-            <p className="text-slate-300 font-bold">No survey requests submitted yet.</p>
+          <div className="text-center py-16 bg-white border border-slate-200 rounded-xl p-8">
+            <p className="text-slate-800 font-bold">No survey requests submitted yet.</p>
             <p className="text-xs text-slate-500 mt-1">
-              Submit one using the "Request a Site Survey" button on the home page!
+              Submit one using the "Request a Site Survey" button on the home page.
             </p>
           </div>
         ) : (
@@ -113,42 +113,42 @@ export default function SurveysPage() {
             {surveys.map((item) => (
               <div
                 key={item.id}
-                className="bg-navy-900 border border-navy-800 hover:border-navy-700 rounded-xl p-5 space-y-4 shadow-md transition"
+                className="bg-white border border-slate-200 hover:border-slate-300 rounded-xl p-5 space-y-4 shadow-xs transition"
               >
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="text-[10px] font-mono font-bold bg-navy-800 text-orange-400 px-2 py-0.5 rounded border border-navy-700">
+                    <span className="text-[10px] font-mono font-bold bg-slate-100 text-orange-700 px-2.5 py-1 rounded border border-slate-200">
                       {item.referenceNumber}
                     </span>
-                    <h3 className="text-lg font-bold text-white mt-1.5">{item.fullName}</h3>
+                    <h3 className="text-lg font-bold text-slate-900 mt-1.5">{item.fullName}</h3>
                   </div>
-                  <span className="text-xs font-semibold bg-amber-950/60 text-amber-300 border border-amber-800/60 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-full">
                     {item.status}
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs text-slate-300 pt-1">
+                <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-1">
                   <div className="flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-orange-600 shrink-0" />
                     <span>{item.phoneNumber}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Building className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                    <Building className="w-3.5 h-3.5 text-orange-600 shrink-0" />
                     <span>{item.propertyType}</span>
                   </div>
                   <div className="flex items-center gap-1.5 col-span-2">
-                    <MapPin className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-orange-600 shrink-0" />
                     <span>{item.location}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 col-span-2 text-slate-500">
+                  <div className="flex items-center gap-1.5 col-span-2 text-slate-400">
                     <Calendar className="w-3.5 h-3.5 shrink-0" />
                     <span>{new Date(item.createdAt).toLocaleString()}</span>
                   </div>
                 </div>
 
                 {item.notes && (
-                  <div className="bg-navy-950 p-2.5 rounded-lg border border-navy-800 text-xs text-slate-400">
-                    <span className="text-slate-300 font-semibold">Notes: </span>
+                  <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs text-slate-700">
+                    <span className="font-bold text-slate-900">Notes: </span>
                     {item.notes}
                   </div>
                 )}
