@@ -4,10 +4,9 @@ import React, { useEffect } from "react";
 import Script from "next/script";
 
 // ==========================================
-// PASTE CHATBASE EMBED SCRIPT / BOT ID HERE
+// OFFICIAL CHATBASE AGENT CONFIGURATION
 // ==========================================
-// Enter your Chatbase Chatbot ID here or configure NEXT_PUBLIC_CHATBASE_BOT_ID in your environment variables.
-const CHATBASE_BOT_ID = process.env.NEXT_PUBLIC_CHATBASE_BOT_ID || "YOUR_CHATBASE_BOT_ID";
+const CHATBASE_BOT_ID = process.env.NEXT_PUBLIC_CHATBASE_BOT_ID || "h2OqKpna8ww9rY-jub6zt";
 
 declare global {
   interface Window {
@@ -30,12 +29,7 @@ export const Chatbot: React.FC = () => {
 
   return (
     <>
-      {/* 
-        =======================================================
-        OFFICIAL CHATBASE FLOATING CHAT WIDGET
-        =======================================================
-        // PASTE CHATBASE EMBED SCRIPT HERE
-      */}
+      {/* Official Chatbase Floating Chat Widget */}
       <Script
         id="chatbase-config"
         strategy="afterInteractive"

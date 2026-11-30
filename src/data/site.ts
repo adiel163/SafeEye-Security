@@ -41,7 +41,7 @@ export const siteConfig = {
   whatsappButtonText: "Chat on WhatsApp",
   enquireNotice: "Enquire today to schedule your on-site engineering assessment",
 
-  chatbaseBotId: process.env.NEXT_PUBLIC_CHATBASE_BOT_ID || "",
+  chatbaseBotId: process.env.NEXT_PUBLIC_CHATBASE_BOT_ID || "h2OqKpna8ww9rY-jub6zt",
 
   // Installation Packages (Clean corporate comparison)
   packages: [
