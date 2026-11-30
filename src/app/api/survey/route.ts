@@ -7,23 +7,25 @@ export interface SurveySubmission {
   referenceNumber: string;
   fullName: string;
   phoneNumber: string;
-  propertyType: "Home" | "Shop" | "Church" | "Other";
   location: string;
-  notes?: string;
+  propertyType: "Home" | "Shop" | "Church" | "Office" | "Other";
+  serviceNeeded: "CCTV installation" | "Phone monitoring" | "Gate automation" | "Other";
+  additionalMessage?: string;
   status: "Pending Site Visit" | "Scheduled" | "Completed";
   createdAt: string;
 }
 
-// In-memory fallback for serverless runtime environments
+// In-memory store for fast access and fallback across serverless requests
 let memoryStore: SurveySubmission[] = [
   {
     id: "sample-1",
     referenceNumber: "SE-BENIN-101",
-    fullName: "Sample Homeowner",
+    fullName: "Sample Property Owner",
     phoneNumber: "08012345678",
-    propertyType: "Home",
     location: "Ikpoba Hill, Benin City",
-    notes: "Needs mobile viewing setup and night vision coverage.",
+    propertyType: "Home",
+    serviceNeeded: "CCTV installation",
+    additionalMessage: "Needs compound perimeter coverage with smartphone live access.",
     status: "Pending Site Visit",
     createdAt: new Date().toISOString(),
   },
@@ -35,10 +37,13 @@ function getSurveys(): SurveySubmission[] {
   try {
     if (fs.existsSync(DATA_FILE)) {
       const data = fs.readFileSync(DATA_FILE, "utf-8");
-      return JSON.parse(data);
+      const parsed = JSON.parse(data);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
     }
   } catch (error) {
-    console.warn("Could not read surveys file, using memory store:", error);
+    console.warn("Could not read surveys file, using in-memory store:", error);
   }
   return memoryStore;
 }
@@ -64,35 +69,64 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { fullName, phoneNumber, propertyType, location, notes } = body;
+    const {
+      fullName,
+      phoneNumber,
+      location,
+      propertyType,
+      serviceNeeded,
+      additionalMessage,
+    } = body;
 
-    // Strict validation
+    // Field 1: Full name validation
     if (!fullName || typeof fullName !== "string" || fullName.trim().length < 2) {
       return NextResponse.json(
-        { success: false, error: "Please provide your full name." },
+        { success: false, error: "Please enter your full name (minimum 2 characters)." },
         { status: 400 }
       );
     }
 
+    // Field 2: Phone number / WhatsApp number validation
     if (!phoneNumber || typeof phoneNumber !== "string" || phoneNumber.trim().length < 8) {
       return NextResponse.json(
-        { success: false, error: "Please provide a valid phone number so we can coordinate the visit." },
+        { success: false, error: "Please enter a valid phone or WhatsApp number for contact confirmation." },
         { status: 400 }
       );
     }
 
-    const validPropertyTypes = ["Home", "Shop", "Church", "Other"];
+    // Field 3: Property location validation
+    if (!location || typeof location !== "string" || location.trim().length < 2) {
+      return NextResponse.json(
+        { success: false, error: "Please enter your property location in Benin City or Edo State." },
+        { status: 400 }
+      );
+    }
+
+    // Field 4: Property type normalization
+    const validPropertyTypes = ["Home", "Shop", "Church", "Office", "Other"] as const;
     const normalizedPropertyType = validPropertyTypes.includes(propertyType) ? propertyType : "Home";
 
+    // Field 5: Service needed normalization
+    const validServices = [
+      "CCTV installation",
+      "Phone monitoring",
+      "Gate automation",
+      "Other",
+    ] as const;
+    const normalizedService = validServices.includes(serviceNeeded) ? serviceNeeded : "CCTV installation";
+
+    // Generate unique Benin City survey reference ID
     const referenceNumber = `SE-BENIN-${Math.floor(1000 + Math.random() * 9000)}`;
+
     const newSurvey: SurveySubmission = {
       id: "surv_" + Date.now().toString(36) + Math.random().toString(36).substring(2, 6),
       referenceNumber,
       fullName: fullName.trim(),
       phoneNumber: phoneNumber.trim(),
+      location: location.trim(),
       propertyType: normalizedPropertyType,
-      location: (location || "Ikpoba Hill, Benin City").trim(),
-      notes: notes ? String(notes).trim() : undefined,
+      serviceNeeded: normalizedService,
+      additionalMessage: additionalMessage ? String(additionalMessage).trim() : undefined,
       status: "Pending Site Visit",
       createdAt: new Date().toISOString(),
     };
@@ -103,7 +137,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: "Survey request received successfully. Mr Ikponmwosa's team will contact you to schedule the site survey.",
+      message: "Site survey request received successfully. Our engineering team will contact you to schedule an in-person physical assessment.",
       referenceNumber,
       survey: newSurvey,
     });

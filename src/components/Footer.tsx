@@ -82,6 +82,11 @@ export const Footer: React.FC = () => {
               <li>
                 <a href="#location" className="hover:text-orange-400 transition">Benin City Coverage</a>
               </li>
+              <li className="pt-2 border-t border-slate-800/80">
+                <a href="/surveys" className="text-slate-500 hover:text-orange-400 transition text-xs">
+                  Portal: View Survey Enquiries
+                </a>
+              </li>
             </ul>
           </div>
 

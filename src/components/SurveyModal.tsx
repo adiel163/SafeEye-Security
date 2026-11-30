@@ -2,7 +2,19 @@
 
 import React, { useState, useEffect } from "react";
 import { siteConfig } from "@/data/site";
-import { X, CheckCircle2, ShieldCheck, MapPin, Building, Phone, User, FileText, ExternalLink } from "lucide-react";
+import {
+  X,
+  CheckCircle2,
+  ShieldCheck,
+  MapPin,
+  Building,
+  Phone,
+  User,
+  Wrench,
+  MessageSquare,
+  AlertCircle,
+  ExternalLink,
+} from "lucide-react";
 
 interface SurveyModalProps {
   isOpen: boolean;
@@ -12,10 +24,13 @@ interface SurveyModalProps {
 export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => {
   const [fullName, setFullName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
-  const [propertyType, setPropertyType] = useState<"Home" | "Shop" | "Church" | "Other">("Home");
-  const [location, setLocation] = useState("Ikpoba Hill, Benin City");
-  const [notes, setNotes] = useState("");
-  
+  const [location, setLocation] = useState("");
+  const [propertyType, setPropertyType] = useState<"Home" | "Shop" | "Church" | "Office" | "Other">("Home");
+  const [serviceNeeded, setServiceNeeded] = useState<
+    "CCTV installation" | "Phone monitoring" | "Gate automation" | "Other"
+  >("CCTV installation");
+  const [additionalMessage, setAdditionalMessage] = useState("");
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -44,15 +59,16 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
         body: JSON.stringify({
           fullName,
           phoneNumber,
-          propertyType,
           location,
-          notes,
+          propertyType,
+          serviceNeeded,
+          additionalMessage,
         }),
       });
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        throw new Error(data.error || "Submission failed");
+        throw new Error(data.error || "Failed to submit survey request. Please try again.");
       }
 
       setSubmittedRef(data.referenceNumber);
@@ -68,7 +84,10 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
     setSubmittedRef(null);
     setFullName("");
     setPhoneNumber("");
-    setNotes("");
+    setLocation("");
+    setPropertyType("Home");
+    setServiceNeeded("CCTV installation");
+    setAdditionalMessage("");
     setErrorMessage(null);
     onClose();
   };
@@ -78,76 +97,107 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
       role="dialog"
       aria-modal="true"
       aria-labelledby="survey-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-xs animate-fade-in"
     >
-      <div 
-        className="relative w-full max-w-lg bg-white border border-slate-200 rounded-2xl shadow-2xl p-6 sm:p-8 text-slate-800 overflow-hidden max-h-[92vh] overflow-y-auto"
-      >
+      <div className="relative w-full max-w-lg bg-white border border-slate-200 rounded-2xl shadow-2xl p-5 sm:p-7 text-slate-800 overflow-hidden max-h-[94vh] overflow-y-auto">
         {/* Close Button */}
         <button
           onClick={resetAndClose}
-          aria-label="Close modal"
+          aria-label="Close survey form"
           className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-2 rounded-lg hover:bg-slate-100 transition cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         {submittedRef ? (
-          <div className="py-6 text-center space-y-4">
+          /* SUCCESS STATE */
+          <div className="py-4 text-center space-y-4">
             <div className="w-16 h-16 bg-emerald-100 border border-emerald-300 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-9 h-9" />
             </div>
+
             <h3 id="survey-modal-title" className="text-2xl font-black text-slate-900">
-              Survey Request Received
+              Site Survey Request Received!
             </h3>
-            <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl text-left">
-              <p className="text-xs uppercase tracking-wider text-slate-500 font-bold">Reference Number</p>
-              <p className="text-xl font-mono font-black text-orange-600">{submittedRef}</p>
-              <p className="text-xs text-slate-600 mt-2">
-                Property: <span className="text-slate-900 font-semibold">{propertyType}</span> in{" "}
-                <span className="text-slate-900 font-semibold">{location}</span>
-              </p>
-            </div>
-            <p className="text-slate-600 text-sm leading-relaxed">
-              Thank you, <strong className="text-slate-900">{fullName}</strong>. SafeEye Security will contact you at{" "}
-              <strong className="text-slate-900">{phoneNumber}</strong> to confirm your physical inspection date.
+
+            <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+              Thank you, <strong className="text-slate-900">{fullName}</strong>. SafeEye Security has logged your enquiry and our engineering technician will reach out via phone/WhatsApp to schedule your physical on-site inspection.
             </p>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 text-left">
-              <strong>Official Notice:</strong> Equipment counts and itemized quotes are provided in person during the physical site survey.
+
+            {/* Reference & Summary Box */}
+            <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl text-left space-y-2 text-xs">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                <span className="uppercase tracking-wider text-slate-500 font-bold">Booking Reference:</span>
+                <span className="font-mono font-black text-orange-600 text-base">{submittedRef}</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-slate-700 pt-1">
+                <div>
+                  <span className="text-slate-500 block">Contact:</span>
+                  <span className="font-semibold text-slate-900">{phoneNumber}</span>
+                </div>
+                <div>
+                  <span className="text-slate-500 block">Service Needed:</span>
+                  <span className="font-semibold text-slate-900">{serviceNeeded}</span>
+                </div>
+                <div>
+                  <span className="text-slate-500 block">Property Type:</span>
+                  <span className="font-semibold text-slate-900">{propertyType}</span>
+                </div>
+                <div>
+                  <span className="text-slate-500 block">Location:</span>
+                  <span className="font-semibold text-slate-900">{location}</span>
+                </div>
+              </div>
             </div>
+
+            {/* Business Rule Notice */}
+            <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 text-left leading-relaxed">
+              <strong>Official SafeEye Policy:</strong> Itemized quotations and equipment recommendations are provided strictly after our physical in-person inspection of your premises. We do not provide uninspected guesswork estimates.
+            </div>
+
             <button
+              type="button"
               onClick={resetAndClose}
-              className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg transition shadow-xs cursor-pointer"
+              className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg transition shadow-xs cursor-pointer text-sm"
             >
-              Done
+              Done & Return to Website
             </button>
           </div>
         ) : (
+          /* FORM STATE */
           <div>
-            <div className="flex items-center gap-2 text-orange-600 mb-2">
-              <ShieldCheck className="w-5 h-5" />
+            <div className="flex items-center gap-2 text-orange-600 mb-1.5">
+              <ShieldCheck className="w-5 h-5 shrink-0" />
               <span className="text-xs uppercase font-bold tracking-wider text-orange-700">
-                SafeEye Security On-Site Assessment
+                SafeEye Security Benin City
               </span>
             </div>
-            <h3 id="survey-modal-title" className="text-2xl font-black text-slate-900">
+
+            <h3 id="survey-modal-title" className="text-2xl font-black text-slate-900 tracking-tight">
               Request a Site Survey
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1 mb-6">
-              Our technician inspects your premises in Benin City to assess blind spots, night lighting, and gate access.
+
+            <p className="text-xs sm:text-sm text-slate-600 mt-1 mb-5 leading-relaxed">
+              Fill in your details below. Our field technician will visit your compound in Benin City to assess blind spots, cable runs, and power options.
             </p>
 
+            {/* Error Message Display */}
             {errorMessage && (
-              <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs">
-                {errorMessage}
+              <div
+                role="alert"
+                className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs flex items-start gap-2"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
+                <span>{errorMessage}</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              {/* 1. Full Name */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5 text-orange-600" />
-                  Full Name
+                  Full Name <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -159,10 +209,11 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
                 />
               </div>
 
+              {/* 2. Phone / WhatsApp Number */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
                   <Phone className="w-3.5 h-3.5 text-orange-600" />
-                  Phone Number (for call confirmation)
+                  Phone Number / WhatsApp Number <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="tel"
@@ -174,66 +225,88 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
                 />
               </div>
 
+              {/* 3. Property Location */}
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-orange-600" />
+                  Property Location <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Ikpoba Hill, GRA, or Upper Mission, Benin City"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+                />
+              </div>
+
+              {/* 4 & 5. Property Type and Service Needed */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
                     <Building className="w-3.5 h-3.5 text-orange-600" />
-                    Property Type
+                    Property Type <span className="text-red-500">*</span>
                   </label>
                   <select
                     value={propertyType}
                     onChange={(e) => setPropertyType(e.target.value as any)}
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 text-sm focus:bg-white focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 text-sm focus:bg-white focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 cursor-pointer"
                   >
                     <option value="Home">Home / Residence</option>
                     <option value="Shop">Shop / Retail Store</option>
                     <option value="Church">Church / Worship Center</option>
-                    <option value="Other">Compound / Other</option>
+                    <option value="Office">Office / Business</option>
+                    <option value="Other">Other / Compound</option>
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-orange-600" />
-                    Location in Benin City
+                    <Wrench className="w-3.5 h-3.5 text-orange-600" />
+                    Security Service Needed <span className="text-red-500">*</span>
                   </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Ikpoba Hill, Benin City"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
-                  />
+                  <select
+                    value={serviceNeeded}
+                    onChange={(e) => setServiceNeeded(e.target.value as any)}
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 text-sm focus:bg-white focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500 cursor-pointer"
+                  >
+                    <option value="CCTV installation">CCTV installation</option>
+                    <option value="Phone monitoring">Phone monitoring</option>
+                    <option value="Gate automation">Gate automation</option>
+                    <option value="Other">Other</option>
+                  </select>
                 </div>
               </div>
 
+              {/* 6. Additional Message (Optional) */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5 text-orange-600" />
-                  Security Needs / Notes (optional)
+                  <MessageSquare className="w-3.5 h-3.5 text-orange-600" />
+                  Additional Message <span className="text-slate-400 font-normal">(optional)</span>
                 </label>
                 <textarea
                   rows={2}
-                  placeholder="e.g. Need CCTV with phone viewing, gate motor automation, or perimeter fence coverage."
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="e.g. Specific gate width, number of entrances, or power backup preferences."
+                  value={additionalMessage}
+                  onChange={(e) => setAdditionalMessage(e.target.value)}
                   className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
                 />
               </div>
 
-              {/* Policy Reminder */}
-              <div className="bg-slate-50 border border-slate-200 p-3 rounded-lg text-xs text-slate-600 leading-relaxed">
-                <span className="text-orange-600 font-bold">Important:</span> SafeEye Security verifies equipment and gives accurate quotes strictly during the on-site physical inspection.
+              {/* Policy Banner (Business Rule) */}
+              <div className="bg-slate-50 border border-slate-200 p-3 rounded-lg text-[11px] text-slate-600 leading-relaxed">
+                <span className="text-orange-600 font-bold">Important Notice:</span> SafeEye Security provides accurate quotations strictly after an in-person physical site survey. No uninspected estimates.
               </div>
 
-              <div className="pt-2">
+              {/* Submit CTA */}
+              <div className="pt-1">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-orange-600 hover:bg-orange-700 active:scale-[0.99] disabled:opacity-60 text-white font-bold py-3.5 px-6 rounded-lg transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full bg-orange-600 hover:bg-orange-700 active:scale-[0.99] disabled:opacity-60 text-white font-bold py-3.5 px-6 rounded-lg transition shadow-sm flex items-center justify-center gap-2 cursor-pointer text-sm"
                 >
-                  {isSubmitting ? "Submitting Request..." : "Confirm Site Survey Request"}
+                  {isSubmitting ? "Submitting Request..." : "Request a Site Survey"}
                 </button>
               </div>
 
