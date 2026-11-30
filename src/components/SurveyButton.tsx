@@ -2,10 +2,10 @@
 
 import React from "react";
 import { siteConfig } from "@/data/site";
-import { ArrowRight, ClipboardCheck, MessageCircle } from "lucide-react";
+import { ArrowRight, ClipboardCheck } from "lucide-react";
 
 interface SurveyButtonProps {
-  variant?: "primary" | "header" | "secondary" | "whatsapp";
+  variant?: "primary" | "header" | "secondary";
   className?: string;
   showSubtext?: boolean;
   onClick?: () => void;
@@ -29,24 +29,7 @@ export const SurveyButton: React.FC<SurveyButtonProps> = ({
       "bg-orange-600 hover:bg-orange-700 text-white px-5 py-2.5 shadow-sm hover:shadow focus:ring-orange-200 border border-orange-600",
     secondary:
       "bg-orange-600 hover:bg-orange-700 text-white px-6 py-3.5 shadow-sm hover:shadow focus:ring-orange-200 border border-orange-600",
-    whatsapp:
-      "bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3.5 shadow-sm hover:shadow focus:ring-emerald-200 border border-emerald-600",
   };
-
-  if (variant === "whatsapp") {
-    return (
-      <a
-        href={siteConfig.whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp with SafeEye Security Benin City"
-        className={`${baseClasses} ${variantClasses.whatsapp} ${className}`}
-      >
-        <MessageCircle className="w-4 h-4 mr-2" />
-        <span>{text || siteConfig.whatsappButtonText}</span>
-      </a>
-    );
-  }
 
   const handleClick = (e: React.MouseEvent) => {
     if (onClick) {

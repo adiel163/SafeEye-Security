@@ -1,6 +1,6 @@
 import React from "react";
 import { siteConfig } from "@/data/site";
-import { Shield, MessageCircle, MapPin, Clock, Users, ClipboardCheck } from "lucide-react";
+import { Shield, MapPin, Clock, Users, ClipboardCheck } from "lucide-react";
 
 export const Footer: React.FC = () => {
   return (
@@ -85,22 +85,16 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Direct WhatsApp & Policy */}
+          {/* Inspection Policy */}
           <div>
             <h4 className="text-xs uppercase font-bold tracking-wider text-slate-200 mb-3.5">
-              Quick Contact
+              Site Inspection Policy
             </h4>
-            <a
-              href={siteConfig.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3 py-2 bg-emerald-950 text-emerald-300 border border-emerald-800/80 rounded-lg text-xs font-semibold hover:bg-emerald-900 transition mb-3"
-            >
-              <MessageCircle className="w-3.5 h-3.5" />
-              <span>Chat on WhatsApp</span>
-            </a>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-300 leading-relaxed mb-3">
               Quotes and equipment counts are verified strictly through on-site physical evaluation in Benin City.
+            </p>
+            <p className="text-xs text-orange-400 font-medium">
+              Zero online guesswork. Schedule an assessment to get started.
             </p>
           </div>
 

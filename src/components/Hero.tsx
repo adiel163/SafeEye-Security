@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { siteConfig } from "@/data/site";
 import { SurveyButton } from "./SurveyButton";
-import { Smartphone, Zap, ShieldCheck, MapPin, CheckCircle2, MessageCircle } from "lucide-react";
+import { Smartphone, Zap, ShieldCheck, MapPin, CheckCircle2 } from "lucide-react";
 
 export const Hero: React.FC = () => {
   return (
@@ -57,18 +57,9 @@ export const Hero: React.FC = () => {
               </div>
             </div>
 
-            {/* Two Clear Action Buttons */}
+            {/* Primary Action Button */}
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <SurveyButton variant="primary" text="Request a Site Survey" showSubtext={false} />
-              <a
-                href={siteConfig.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center font-bold rounded-lg transition-all px-5 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm sm:text-base border border-emerald-700 shadow-xs"
-              >
-                <MessageCircle className="w-4 h-4 mr-2" />
-                <span>Chat on WhatsApp</span>
-              </a>
             </div>
 
             {/* Honest pricing policy note */}

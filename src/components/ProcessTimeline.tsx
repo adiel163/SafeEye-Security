@@ -71,17 +71,8 @@ export const ProcessTimeline: React.FC = () => {
         </div>
 
         {/* CTA Strip */}
-        <div className="mt-14 text-center flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="mt-14 text-center flex flex-col items-center justify-center gap-4">
           <SurveyButton variant="primary" text="Request a Site Survey" showSubtext={false} />
-          <a
-            href={siteConfig.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center font-bold rounded-lg px-5 py-3.5 bg-white text-slate-800 text-sm border border-slate-300 hover:bg-slate-50 shadow-xs transition"
-          >
-            <span>Ask a Question on WhatsApp</span>
-            <ArrowRight className="w-4 h-4 ml-1.5" />
-          </a>
         </div>
 
       </div>

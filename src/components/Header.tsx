@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { siteConfig } from "@/data/site";
 import { SurveyButton } from "./SurveyButton";
-import { Shield, Menu, X, MessageCircle } from "lucide-react";
+import { Shield, Menu, X } from "lucide-react";
 
 export const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -53,15 +53,6 @@ export const Header: React.FC = () => {
 
           {/* Action CTAs */}
           <div className="hidden sm:flex items-center gap-3">
-            <a
-              href={siteConfig.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg transition"
-            >
-              <MessageCircle className="w-4 h-4 text-emerald-600" />
-              <span>WhatsApp</span>
-            </a>
             <SurveyButton variant="primary" text="Request a Site Survey" />
           </div>
 
@@ -96,15 +87,6 @@ export const Header: React.FC = () => {
             ))}
           </nav>
           <div className="pt-3 border-t border-slate-200 flex flex-col gap-2">
-            <a
-              href={siteConfig.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 bg-emerald-50 text-emerald-800 font-semibold text-sm border border-emerald-200 rounded-lg"
-            >
-              <MessageCircle className="w-4 h-4 text-emerald-600" />
-              <span>Chat on WhatsApp</span>
-            </a>
             <SurveyButton variant="primary" className="w-full text-center" text="Request a Site Survey" showSubtext={false} />
           </div>
         </div>

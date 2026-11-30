@@ -15,7 +15,7 @@ export default function HomePage() {
       <Header />
 
       <main className="flex-grow">
-        {/* 2. Authoritative Hero with Benin City Trust Badges & WhatsApp CTA */}
+        {/* 2. Authoritative Hero with Benin City Trust Badges & Direct Survey CTA */}
         <Hero />
 
         {/* 3. Clear Package Comparison (4-Camera Home, 8-Camera Shop/Church, Solar Gate) */}
