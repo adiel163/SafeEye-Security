@@ -1,14 +1,17 @@
-SafeEye Security - AI Image Prompts (Card 35 Brief)
-===================================================
+SafeEye Security - Photorealistic AI Image Prompts (Capstone Submission)
+==========================================================================
+Palette & Style Standard: Cohesive cool-navy (#0F2942) and brushed silver-grey (#CBD5E1)
+color grading, crisp natural daylight, authentic Nigerian architectural & street context,
+4:3 landscape aspect ratio, photorealistic editorial photography, no text overlays, no watermarks.
 
-Image 1: hero.jpg
-Prompt: A professional security technician in a navy blue utility vest with orange accents installing an outdoor bullet CCTV camera on the wall of a modern residential compound in Benin City Nigeria during warm late afternoon light, clean composition, copy space on the left, cinematic lighting, photorealistic, 4k.
+Image 1: public/images/hero.jpg
+Prompt: A professional Nigerian security technician wearing a clean dark navy-blue collared utility shirt/vest with subtle brushed silver-grey trim, installing a sleek brushed silver-grey and dark navy weatherproof bullet CCTV camera on the exterior light-grey concrete wall of a modern residential compound in Benin City, Nigeria. Neat grey conduit piping, modern Nigerian compound architecture and high perimeter wall visible in the background. Cohesive cool-navy (#0F2942) and brushed silver-grey (#CBD5E1) color palette and color grading. Crisp natural daylight, sharp focus, authentic editorial photography style, 4:3 landscape aspect ratio, no text, no watermarks, and no brand logos.
 
-Image 2: home.jpg
-Prompt: A modern Nigerian woman smiling while looking at her smartphone displaying live multi-split CCTV camera feeds inside a tasteful living room in Benin City, soft daylight, security peace of mind, high quality photograph, 4k.
+Image 2: public/images/home.jpg
+Prompt: A modern Nigerian homeowner in smart-casual attire inside a stylish, contemporary Nigerian living room with light grey walls and cool navy accents, holding a sleek smartphone displaying a clear 4-camera live CCTV grid feed of their home compound perimeter. Subtle view out a window showing a neat Nigerian residential compound wall with a mounted silver-grey security camera under the eaves. Cohesive cool-navy (#0F2942) and brushed silver-grey (#CBD5E1) color palette and color grading. Soft natural daylight, authentic Nigerian domestic setting, sharp focus, photorealistic 4:3 landscape photography, no text overlays, no watermarks, and no brand logos.
 
-Image 3: shop-church.jpg
-Prompt: An outdoor view of a busy commercial retail shop in Ikpoba Hill Benin City with a neighboring church building visible in the background, professional dome and bullet CCTV cameras discreetly mounted under the roofline, sharp focus, vibrant sunny day, 4k.
+Image 3: public/images/shop-church.jpg
+Prompt: A clean exterior street-level view of a modern Nigerian retail storefront/plaza and an adjacent contemporary Nigerian church building in Benin City, Nigeria, showing realistic Nigerian concrete architecture, tiled entry steps, and parked vehicles. Sleek silver-grey and dark navy dome and bullet CCTV cameras are cleanly mounted beneath the building roofline overseeing the entrances, walkways, and parking area. Cohesive cool-navy (#0F2942) and brushed silver-grey (#CBD5E1) color palette and color grading. Crisp natural daylight, authentic Nigerian commercial and church street scene, sharp focus, photorealistic 4:3 landscape photography, no text overlays, no watermarks, and no brand logos.
 
-Image 4: gate.jpg
-Prompt: An automated heavy black steel sliding compound gate with electric motor rack mechanism in Benin City, a technician holding a remote control demonstrating smooth automatic gate opening, parked vehicle in driveway, clear realistic details, no brand logos, 4k.
+Image 4: public/images/gate.jpg
+Prompt: A modern Nigerian compound entrance in Benin City featuring a sturdy dark navy-charcoal and brushed silver-grey steel sliding gate with a clean motorized gate drive unit and steel gear rack installed at the base, alongside a compact solar panel mounted neatly above the gate pillar. A Nigerian security technician in a clean dark navy utility shirt stands on the interlocking stone driveway holding a compact remote keyfob as the gate slides open for a modern SUV. Cohesive cool-navy (#0F2942) and brushed silver-grey (#CBD5E1) color palette and color grading. Crisp natural daylight, authentic Nigerian residential compound architecture, sharp focus, photorealistic 4:3 landscape photography, no text overlays, no watermarks, and no brand logos.

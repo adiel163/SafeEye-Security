@@ -147,7 +147,7 @@ export const siteConfig = {
   ] as FaqItem[],
 
   disclaimers: {
-    gallery: "Field engineering layouts and system diagrams. On-site installation documentation provided with every project.",
+    gallery: "Illustrative system layouts showing residential, commercial, and gate automation capabilities. Exact camera placement is planned during your physical site survey.",
     footer: "SafeEye Security delivers professional CCTV installation and gate automation across Benin City, Edo State.",
   },
 

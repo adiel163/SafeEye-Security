@@ -12,7 +12,7 @@ const fontSans = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0f172a",
+  themeColor: "#0f1e36",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -138,7 +138,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={`${fontSans.className} bg-white text-slate-800 antialiased selection:bg-orange-600 selection:text-white relative min-h-screen`}>
+      <body className={`${fontSans.className} bg-white text-slate-800 antialiased selection:bg-[#0F1E36] selection:text-white relative min-h-screen`}>
         {children}
         
         {/* Globally mounted interactive survey booking modal */}
