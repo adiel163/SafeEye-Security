@@ -34,6 +34,10 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.owner }],
   creator: siteConfig.businessName,
+  icons: {
+    icon: "/images/safeeye-logo.jpg",
+    apple: "/images/safeeye-logo.jpg",
+  },
   openGraph: {
     title: "SafeEye Security: CCTV and Gate Automation in Ikpoba Hill, Benin City",
     description:
@@ -69,6 +73,7 @@ export default function RootLayout({
     "@type": "LocalBusiness",
     name: siteConfig.businessName,
     description: siteConfig.headline,
+    logo: "https://safeeye-security.vercel.app/images/safeeye-logo.jpg",
     founder: {
       "@type": "Person",
       name: siteConfig.owner,
@@ -128,7 +133,6 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

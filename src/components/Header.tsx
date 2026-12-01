@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { siteConfig } from "@/data/site";
 import { SurveyButton } from "./SurveyButton";
-import { Shield, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 export const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -25,15 +26,20 @@ export const Header: React.FC = () => {
             href="#"
             className="flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded-lg group"
           >
-            <div className="w-10 h-10 rounded-lg bg-slate-900 flex items-center justify-center text-white border border-slate-800 shadow-sm group-hover:bg-orange-600 transition-colors">
-              <Shield className="w-5 h-5 text-orange-400 group-hover:text-white transition-colors" />
-            </div>
+            <Image
+              src="/images/safeeye-logo.jpg"
+              alt="SafeEye Security — Advanced CCTV Solutions"
+              width={48}
+              height={48}
+              priority
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg object-cover border border-slate-200 shadow-xs shrink-0"
+            />
             <div>
               <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 block leading-tight">
                 SafeEye<span className="text-orange-600">.</span>
               </span>
               <span className="text-[11px] font-bold text-slate-500 tracking-wider uppercase block">
-                Security Systems • Benin City
+                Advanced CCTV Solutions • Benin City
               </span>
             </div>
           </a>

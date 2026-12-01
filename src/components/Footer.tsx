@@ -1,6 +1,7 @@
 import React from "react";
+import Image from "next/image";
 import { siteConfig } from "@/data/site";
-import { Shield, MapPin, Clock, Users, ClipboardCheck } from "lucide-react";
+import { MapPin, Clock, Users, ClipboardCheck } from "lucide-react";
 
 export const Footer: React.FC = () => {
   return (
@@ -47,11 +48,20 @@ export const Footer: React.FC = () => {
           
           {/* Brand Info */}
           <div className="md:col-span-2 space-y-3.5">
-            <div className="flex items-center gap-2.5 text-white">
-              <div className="w-8 h-8 rounded-lg bg-orange-600 flex items-center justify-center text-white shadow-xs">
-                <Shield className="w-4 h-4 stroke-[2.2]" />
+            <div className="flex items-center gap-3 text-white">
+              <Image
+                src="/images/safeeye-logo.jpg"
+                alt="SafeEye Security — Advanced CCTV Solutions"
+                width={52}
+                height={52}
+                className="w-12 h-12 rounded-xl object-cover border border-slate-700 shadow-sm shrink-0"
+              />
+              <div>
+                <span className="text-xl font-black text-white block leading-tight">{siteConfig.businessName}</span>
+                <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
+                  Advanced CCTV Solutions
+                </span>
               </div>
-              <span className="text-xl font-black text-white">{siteConfig.businessName}</span>
             </div>
             <p className="text-xs sm:text-sm text-slate-300 max-w-md leading-relaxed">
               Professional CCTV surveillance systems and automatic gate motors for residences, retail stores, and churches in {siteConfig.area}, Edo State.
