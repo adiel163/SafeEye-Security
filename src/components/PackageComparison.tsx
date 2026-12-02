@@ -7,10 +7,14 @@ import { Check, ShieldCheck, Info } from "lucide-react";
 import { AccordionDrawer } from "./AccordionDrawer";
 
 export const PackageComparison: React.FC = () => {
+  // Independent per-card open/closed state keyed strictly by pkg.id
   const [expandedPackages, setExpandedPackages] = useState<Record<string, boolean>>({});
 
   const togglePackage = (id: string) => {
-    setExpandedPackages((prev) => ({ ...prev, [id]: !prev[id] }));
+    setExpandedPackages((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
   };
 
   const packageImages = {
@@ -46,12 +50,12 @@ export const PackageComparison: React.FC = () => {
           </p>
         </div>
 
-        {/* 3-Column Package Cards Comparison */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        {/* Uniform Equal-Height Grid (1 col mobile, 2 cols tablet, 3 cols desktop) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {siteConfig.packages.map((pkg) => {
             const imgData = packageImages[pkg.id as keyof typeof packageImages];
             const isPopular = pkg.badgeType === "popular";
-            const isExpanded = !!expandedPackages[pkg.id];
+            const isExpanded = Boolean(expandedPackages[pkg.id]);
 
             return (
               <div
@@ -62,13 +66,13 @@ export const PackageComparison: React.FC = () => {
                     : "border-[#CBD5E1] hover:border-[#94A3B8] shadow-xs"
                 }`}
               >
-                {/* Image Header with Badge */}
+                {/* Uniform Media Header */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-xl bg-[#F4F7FA] border-b border-[#CBD5E1] shrink-0">
                   <Image
                     src={imgData.src}
                     alt={imgData.alt}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 30vw"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover"
                   />
                   
@@ -86,31 +90,34 @@ export const PackageComparison: React.FC = () => {
                   )}
                 </div>
 
-                {/* Package Core Summary */}
-                <div className="p-5 sm:p-6 flex-1 flex flex-col gap-4">
-                  <div className="flex-1 flex flex-col justify-between">
+                {/* Card Body */}
+                <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                  {/* Uniform Summary Block (aligned heights across cards) */}
+                  <div className="md:min-h-[215px] flex flex-col justify-between mb-4">
                     <div>
-                      <span className="text-[11px] font-bold text-[#162B4D] bg-[#F4F7FA] border border-[#CBD5E1] px-2.5 py-1 rounded-md inline-block mb-3">
-                        Ideal for: {pkg.idealFor}
-                      </span>
+                      <div className="mb-3 md:min-h-[30px] flex items-center">
+                        <span className="text-[11px] font-bold text-[#162B4D] bg-[#F4F7FA] border border-[#CBD5E1] px-2.5 py-1 rounded-md inline-block">
+                          Ideal for: {pkg.idealFor}
+                        </span>
+                      </div>
 
-                      <h3 className="text-xl font-black text-[#0F1E36] leading-snug">
+                      <h3 className="text-xl font-black text-[#0F1E36] leading-snug md:min-h-[3.5rem]">
                         {pkg.name}
                       </h3>
                       
-                      <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed md:min-h-[4.25rem]">
                         {pkg.summary}
                       </p>
                     </div>
 
-                    <div className="mt-3 pt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#134E6F]">
+                    <div className="mt-3 pt-2 border-t border-[#E2E8F0] inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#134E6F]">
                       <Check className="w-3.5 h-3.5 shrink-0" />
-                      <span>Quote after site inspection • Inverter & mobile ready</span>
+                      <span>Quote after site inspection • Inverter &amp; mobile ready</span>
                     </div>
                   </div>
 
-                  {/* Jumia-style Collapsible Details Drawer (pinned to consistent baseline) */}
-                  <div className="mt-auto">
+                  {/* Independent Per-Card Collapsible Dropdown (pinned to uniform summary baseline) */}
+                  <div>
                     <AccordionDrawer
                       id={`pkg-details-${pkg.id}`}
                       isOpen={isExpanded}
@@ -134,7 +141,7 @@ export const PackageComparison: React.FC = () => {
                       {/* Full Technical Specifications List */}
                       <div className="space-y-2">
                         <p className="text-[11px] uppercase font-bold text-[#0F1E36] tracking-wider">
-                          Included Hardware & Power Specs:
+                          Included Hardware &amp; Power Specs:
                         </p>
                         <ul className="space-y-2 text-xs text-slate-700">
                           {pkg.specs.map((spec, idx) => (

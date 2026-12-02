@@ -6,7 +6,17 @@ import { ClipboardCheck, FileCheck, Wrench, Smartphone } from "lucide-react";
 import { AccordionDrawer } from "./AccordionDrawer";
 
 export const ProcessTimeline: React.FC = () => {
-  const [openStep, setOpenStep] = useState<number | null>(0);
+  // Independent per-step open/closed state so each phase toggles on its own click
+  const [expandedSteps, setExpandedSteps] = useState<Record<string, boolean>>({
+    "01": true,
+  });
+
+  const toggleStep = (stepNumber: string) => {
+    setExpandedSteps((prev) => ({
+      ...prev,
+      [stepNumber]: !prev[stepNumber],
+    }));
+  };
 
   const stepIcons = [
     <ClipboardCheck key="step-1" className="w-4 h-4 text-[#0F1E36]" />,
@@ -35,13 +45,13 @@ export const ProcessTimeline: React.FC = () => {
         {/* 4-Step Collapsible Accordion List */}
         <div className="space-y-3">
           {siteConfig.processTimeline.map((step, idx) => {
-            const isOpen = openStep === idx;
+            const isOpen = Boolean(expandedSteps[step.number]);
             return (
               <AccordionDrawer
                 key={step.number}
                 id={`process-step-${step.number}`}
                 isOpen={isOpen}
-                onToggle={() => setOpenStep(isOpen ? null : idx)}
+                onToggle={() => toggleStep(step.number)}
                 buttonClassName="px-4 sm:px-6 py-4"
                 contentClassName="px-4 sm:px-6 pb-5 pt-2.5 border-t border-[#CBD5E1]/70"
                 header={
