@@ -47,7 +47,7 @@ export const PackageComparison: React.FC = () => {
         </div>
 
         {/* 3-Column Package Cards Comparison */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {siteConfig.packages.map((pkg) => {
             const imgData = packageImages[pkg.id as keyof typeof packageImages];
             const isPopular = pkg.badgeType === "popular";
@@ -56,14 +56,14 @@ export const PackageComparison: React.FC = () => {
             return (
               <div
                 key={pkg.id}
-                className={`flex flex-col bg-white rounded-xl border transition-all duration-200 ${
+                className={`flex flex-col h-full bg-white rounded-xl border transition-all duration-200 ${
                   isPopular
                     ? "border-[#0F1E36] shadow-md ring-1 ring-[#0F1E36]"
                     : "border-[#CBD5E1] hover:border-[#94A3B8] shadow-xs"
                 }`}
               >
                 {/* Image Header with Badge */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-xl bg-[#F4F7FA] border-b border-[#CBD5E1]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-xl bg-[#F4F7FA] border-b border-[#CBD5E1] shrink-0">
                   <Image
                     src={imgData.src}
                     alt={imgData.alt}
@@ -88,61 +88,65 @@ export const PackageComparison: React.FC = () => {
 
                 {/* Package Core Summary */}
                 <div className="p-5 sm:p-6 flex-1 flex flex-col gap-4">
-                  <div>
-                    <span className="text-[11px] font-bold text-[#162B4D] bg-[#F4F7FA] border border-[#CBD5E1] px-2.5 py-1 rounded-md inline-block mb-3">
-                      Ideal for: {pkg.idealFor}
-                    </span>
+                  <div className="flex-1 flex flex-col justify-between">
+                    <div>
+                      <span className="text-[11px] font-bold text-[#162B4D] bg-[#F4F7FA] border border-[#CBD5E1] px-2.5 py-1 rounded-md inline-block mb-3">
+                        Ideal for: {pkg.idealFor}
+                      </span>
 
-                    <h3 className="text-xl font-black text-[#0F1E36] leading-snug">
-                      {pkg.name}
-                    </h3>
-                    
-                    <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                      {pkg.summary}
-                    </p>
+                      <h3 className="text-xl font-black text-[#0F1E36] leading-snug">
+                        {pkg.name}
+                      </h3>
+                      
+                      <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        {pkg.summary}
+                      </p>
+                    </div>
 
-                    <div className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#134E6F]">
+                    <div className="mt-3 pt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#134E6F]">
                       <Check className="w-3.5 h-3.5 shrink-0" />
                       <span>Quote after site inspection • Inverter & mobile ready</span>
                     </div>
                   </div>
 
-                  {/* Jumia-style Collapsible Details Drawer (kept in DOM) */}
-                  <AccordionDrawer
-                    id={`pkg-details-${pkg.id}`}
-                    isOpen={isExpanded}
-                    onToggle={() => togglePackage(pkg.id)}
-                    buttonClassName="px-4 py-3"
-                    contentClassName="px-4 pb-4 pt-2 border-t border-[#CBD5E1]/70 space-y-4"
-                    header={
-                      <span className="text-xs font-bold text-[#0F1E36] uppercase tracking-wider">
-                        {isExpanded ? "Hide Full Specifications" : "View Full Specifications"}
-                      </span>
-                    }
-                  >
-                    {/* Pricing Policy Card */}
-                    <div className="p-3 bg-white border border-[#CBD5E1] rounded-lg text-xs text-slate-700">
-                      <p className="font-semibold text-[#0F1E36]">Pricing Policy:</p>
-                      <p className="text-slate-600 mt-0.5">
-                        Itemized quote provided after physical site inspection. No uninspected phone estimates.
-                      </p>
-                    </div>
+                  {/* Jumia-style Collapsible Details Drawer (pinned to consistent baseline) */}
+                  <div className="mt-auto">
+                    <AccordionDrawer
+                      id={`pkg-details-${pkg.id}`}
+                      isOpen={isExpanded}
+                      onToggle={() => togglePackage(pkg.id)}
+                      buttonClassName="px-4 py-3"
+                      contentClassName="px-4 pb-4 pt-2 border-t border-[#CBD5E1]/70 space-y-4"
+                      header={
+                        <span className="text-xs font-bold text-[#0F1E36] uppercase tracking-wider">
+                          {isExpanded ? "Hide Full Specifications" : "View Full Specifications"}
+                        </span>
+                      }
+                    >
+                      {/* Pricing Policy Card */}
+                      <div className="p-3 bg-white border border-[#CBD5E1] rounded-lg text-xs text-slate-700">
+                        <p className="font-semibold text-[#0F1E36]">Pricing Policy:</p>
+                        <p className="text-slate-600 mt-0.5">
+                          Itemized quote provided after physical site inspection. No uninspected phone estimates.
+                        </p>
+                      </div>
 
-                    {/* Full Technical Specifications List */}
-                    <div className="space-y-2">
-                      <p className="text-[11px] uppercase font-bold text-[#0F1E36] tracking-wider">
-                        Included Hardware & Power Specs:
-                      </p>
-                      <ul className="space-y-2 text-xs text-slate-700">
-                        {pkg.specs.map((spec, idx) => (
-                          <li key={idx} className="flex items-start gap-2">
-                            <Check className="w-3.5 h-3.5 text-[#134E6F] shrink-0 mt-0.5" />
-                            <span>{spec}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </AccordionDrawer>
+                      {/* Full Technical Specifications List */}
+                      <div className="space-y-2">
+                        <p className="text-[11px] uppercase font-bold text-[#0F1E36] tracking-wider">
+                          Included Hardware & Power Specs:
+                        </p>
+                        <ul className="space-y-2 text-xs text-slate-700">
+                          {pkg.specs.map((spec, idx) => (
+                            <li key={idx} className="flex items-start gap-2">
+                              <Check className="w-3.5 h-3.5 text-[#134E6F] shrink-0 mt-0.5" />
+                              <span>{spec}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </AccordionDrawer>
+                  </div>
                 </div>
               </div>
             );
