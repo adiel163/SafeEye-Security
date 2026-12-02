@@ -1,17 +1,22 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { siteConfig } from "@/data/site";
 import { MapPin, Navigation, Check } from "lucide-react";
 import { SurveyButton } from "./SurveyButton";
+import { AccordionDrawer } from "./AccordionDrawer";
 
 export const Location: React.FC = () => {
+  const [zonesOpen, setZonesOpen] = useState(false);
+
   return (
-    <section id="location" className="scroll-mt-24 py-16 sm:py-24 bg-white border-b border-[#E2E8F0]">
+    <section id="location" className="scroll-mt-24 py-14 sm:py-20 bg-white border-b border-[#E2E8F0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
           {/* Left Column: Location Details */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#F4F7FA] border border-[#CBD5E1] text-[#0F1E36] text-xs font-bold uppercase tracking-wider">
               <MapPin className="w-3.5 h-3.5 text-[#162B4D]" />
               <span>Operations Base & Field Coverage</span>
@@ -26,23 +31,36 @@ export const Location: React.FC = () => {
               <strong className="text-[#0F1E36]">{siteConfig.area}</strong>. Our certified field technicians provide prompt on-site security assessments for residences, commercial retail shops, and church compounds throughout Edo State.
             </p>
 
-            {/* Coverage Zones */}
-            <div className="space-y-3 pt-1">
-              <h4 className="text-xs uppercase tracking-wider text-[#0F1E36] font-bold">
-                Active Service Zones Across Benin City:
-              </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            {/* Collapsible Coverage Zones Dropdown (kept in DOM) */}
+            <AccordionDrawer
+              id="coverage-zones-drawer"
+              isOpen={zonesOpen}
+              onToggle={() => setZonesOpen(!zonesOpen)}
+              buttonClassName="px-4 py-3.5"
+              contentClassName="px-4 pb-4 pt-3 border-t border-[#CBD5E1]/70"
+              header={
+                <div className="flex items-center justify-between pr-2">
+                  <span className="text-xs sm:text-sm font-bold text-[#0F1E36]">
+                    View Benin City & Edo Coverage Areas
+                  </span>
+                  <span className="text-[11px] font-semibold text-[#134E6F] bg-white border border-[#CBD5E1] px-2 py-0.5 rounded">
+                    {siteConfig.contactDetails.coverageZones.length} Active Zones
+                  </span>
+                </div>
+              }
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {siteConfig.contactDetails.coverageZones.map((zone, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2 bg-[#F4F7FA] border border-[#CBD5E1] px-3 py-2 rounded-lg text-xs font-medium text-[#0F1E36]"
+                    className="flex items-center gap-2 bg-white border border-[#CBD5E1] px-3 py-2 rounded-lg text-xs font-medium text-[#0F1E36]"
                   >
                     <Check className="w-3.5 h-3.5 text-[#134E6F] shrink-0" />
                     <span>{zone}</span>
                   </div>
                 ))}
               </div>
-            </div>
+            </AccordionDrawer>
 
             {/* Assessment Policy */}
             <div className="bg-[#F4F7FA] border border-[#CBD5E1] p-4 rounded-xl text-xs text-slate-600 space-y-1">
@@ -53,14 +71,9 @@ export const Location: React.FC = () => {
                 {siteConfig.contactDetails.pricingPolicy} We evaluate perimeter fence heights, gate motor power runs, and night-time lighting conditions before finalizing any equipment recommendation.
               </p>
             </div>
-
-            {/* Action Buttons */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <SurveyButton variant="primary" text="Request a Site Survey" showSubtext={false} />
-            </div>
           </div>
 
-          {/* Right Column: Corporate Location Card */}
+          {/* Right Column: Corporate Location Card with Closing CTA (#3 of 3) */}
           <div className="lg:col-span-5">
             <div className="bg-[#0F1E36] text-white rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl border border-[#1E3A66]">
               <div className="flex items-start gap-4">

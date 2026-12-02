@@ -1,22 +1,26 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { siteConfig } from "@/data/site";
 import { ClipboardCheck, FileCheck, Wrench, Smartphone } from "lucide-react";
-import { SurveyButton } from "./SurveyButton";
+import { AccordionDrawer } from "./AccordionDrawer";
 
 export const ProcessTimeline: React.FC = () => {
+  const [openStep, setOpenStep] = useState<number | null>(0);
+
   const stepIcons = [
-    <ClipboardCheck key="step-1" className="w-5 h-5 text-[#0F1E36]" />,
-    <FileCheck key="step-2" className="w-5 h-5 text-[#0F1E36]" />,
-    <Wrench key="step-3" className="w-5 h-5 text-[#0F1E36]" />,
-    <Smartphone key="step-4" className="w-5 h-5 text-[#0F1E36]" />,
+    <ClipboardCheck key="step-1" className="w-4 h-4 text-[#0F1E36]" />,
+    <FileCheck key="step-2" className="w-4 h-4 text-[#0F1E36]" />,
+    <Wrench key="step-3" className="w-4 h-4 text-[#0F1E36]" />,
+    <Smartphone key="step-4" className="w-4 h-4 text-[#0F1E36]" />,
   ];
 
   return (
-    <section id="how-it-works" className="scroll-mt-24 py-16 sm:py-24 bg-[#F4F7FA] border-b border-[#E2E8F0]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="how-it-works" className="scroll-mt-24 py-14 sm:py-20 bg-[#F4F7FA] border-b border-[#E2E8F0]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white border border-[#CBD5E1] text-[#0F1E36] text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
             <span>Engineering Standard</span>
           </div>
@@ -24,55 +28,54 @@ export const ProcessTimeline: React.FC = () => {
             Our 4-Step Installation Process
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-2.5 leading-relaxed">
-            From initial site inspection to smartphone training, here is how SafeEye Security delivers neat, dependable installations across Benin City.
+            Tap any phase below to see how SafeEye Security delivers neat, dependable installations across Benin City.
           </p>
         </div>
 
-        {/* 4-Step Timeline Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-          {siteConfig.processTimeline.map((step, idx) => (
-            <div
-              key={step.number}
-              className="bg-white rounded-xl p-6 sm:p-7 border border-[#CBD5E1] shadow-xs flex flex-col justify-between hover:border-[#94A3B8] transition-colors"
-            >
-              <div>
-                {/* Number & Icon Header */}
-                <div className="flex items-center justify-between mb-5">
-                  <span className="text-3xl font-black text-[#CBD5E1] tracking-tight">
-                    {step.number}
-                  </span>
-                  <div className="w-10 h-10 rounded-lg bg-[#F4F7FA] border border-[#CBD5E1] flex items-center justify-center">
-                    {stepIcons[idx]}
+        {/* 4-Step Collapsible Accordion List */}
+        <div className="space-y-3">
+          {siteConfig.processTimeline.map((step, idx) => {
+            const isOpen = openStep === idx;
+            return (
+              <AccordionDrawer
+                key={step.number}
+                id={`process-step-${step.number}`}
+                isOpen={isOpen}
+                onToggle={() => setOpenStep(isOpen ? null : idx)}
+                buttonClassName="px-4 sm:px-6 py-4"
+                contentClassName="px-4 sm:px-6 pb-5 pt-2.5 border-t border-[#CBD5E1]/70"
+                header={
+                  <div className="flex items-center gap-3.5">
+                    <span className="text-lg sm:text-xl font-black text-[#94A3B8] tabular-nums w-7 shrink-0">
+                      {step.number}
+                    </span>
+                    <div className="w-9 h-9 rounded-lg bg-[#F4F7FA] border border-[#CBD5E1] flex items-center justify-center shrink-0">
+                      {stepIcons[idx]}
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-bold text-[#134E6F] uppercase tracking-wider block">
+                        {step.tagline}
+                      </span>
+                      <h3 className="text-sm sm:text-base font-bold text-[#0F1E36] leading-snug">
+                        {step.title}
+                      </h3>
+                    </div>
+                  </div>
+                }
+              >
+                <div className="pl-0 sm:pl-[5.5rem] space-y-2.5">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {step.description}
+                  </p>
+                  <div className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#162B4D] bg-white border border-[#CBD5E1] px-2.5 py-1 rounded-md">
+                    <span>Phase {step.number}</span>
+                    <span className="text-[#94A3B8]">•</span>
+                    <span>Benin City On-Site</span>
                   </div>
                 </div>
-
-                {/* Subtitle / Tagline */}
-                <span className="text-[11px] font-bold text-[#134E6F] uppercase tracking-wider block mb-1">
-                  {step.tagline}
-                </span>
-
-                {/* Title */}
-                <h3 className="text-lg font-bold text-[#0F1E36] leading-snug mb-3">
-                  {step.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-medium text-slate-500">
-                <span>Phase {step.number}</span>
-                <span className="text-[#162B4D] font-semibold">Benin City On-Site</span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* CTA Strip */}
-        <div className="mt-14 text-center flex flex-col items-center justify-center gap-4">
-          <SurveyButton variant="primary" text="Request a Site Survey" showSubtext={false} />
+              </AccordionDrawer>
+            );
+          })}
         </div>
 
       </div>

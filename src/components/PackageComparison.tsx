@@ -1,10 +1,18 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Image from "next/image";
 import { siteConfig } from "@/data/site";
 import { Check, ShieldCheck, Info } from "lucide-react";
-import { SurveyButton } from "./SurveyButton";
+import { AccordionDrawer } from "./AccordionDrawer";
 
 export const PackageComparison: React.FC = () => {
+  const [expandedPackages, setExpandedPackages] = useState<Record<string, boolean>>({});
+
+  const togglePackage = (id: string) => {
+    setExpandedPackages((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   const packageImages = {
     "home-4-cam": {
       src: "/images/home.jpg",
@@ -21,11 +29,11 @@ export const PackageComparison: React.FC = () => {
   };
 
   return (
-    <section id="packages" className="scroll-mt-24 py-16 sm:py-24 bg-white border-b border-[#E2E8F0]">
+    <section id="packages" className="scroll-mt-24 py-12 sm:py-16 bg-white border-b border-[#E2E8F0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#F4F7FA] border border-[#CBD5E1] text-[#0F1E36] text-xs font-bold uppercase tracking-wider mb-3">
             <ShieldCheck className="w-3.5 h-3.5 text-[#162B4D]" />
             <span>Installation Packages</span>
@@ -34,15 +42,16 @@ export const PackageComparison: React.FC = () => {
             Engineered Surveillance & Gate Automation
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-2.5 leading-relaxed">
-            Standardized installation packages configured for homes, retail stores, and church compounds in Benin City. All setups include full mobile phone integration.
+            Standardized installation packages configured for homes, retail stores, and church compounds in Benin City. Expand any package below to view full hardware and power specifications.
           </p>
         </div>
 
         {/* 3-Column Package Cards Comparison */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
           {siteConfig.packages.map((pkg) => {
             const imgData = packageImages[pkg.id as keyof typeof packageImages];
             const isPopular = pkg.badgeType === "popular";
+            const isExpanded = !!expandedPackages[pkg.id];
 
             return (
               <div
@@ -60,7 +69,6 @@ export const PackageComparison: React.FC = () => {
                     alt={imgData.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 30vw"
-                    loading="lazy"
                     className="object-cover"
                   />
                   
@@ -78,10 +86,9 @@ export const PackageComparison: React.FC = () => {
                   )}
                 </div>
 
-                {/* Package Body */}
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                {/* Package Core Summary */}
+                <div className="p-5 sm:p-6 flex-1 flex flex-col gap-4">
                   <div>
-                    {/* Ideal For Pill */}
                     <span className="text-[11px] font-bold text-[#162B4D] bg-[#F4F7FA] border border-[#CBD5E1] px-2.5 py-1 rounded-md inline-block mb-3">
                       Ideal for: {pkg.idealFor}
                     </span>
@@ -94,58 +101,67 @@ export const PackageComparison: React.FC = () => {
                       {pkg.summary}
                     </p>
 
-                    {/* Pricing Policy Card (Never Rule strictly kept) */}
-                    <div className="mt-4 p-3 bg-[#F4F7FA] border border-[#CBD5E1] rounded-lg text-xs text-slate-700">
-                      <p className="font-semibold text-[#0F1E36]">Pricing:</p>
+                    <div className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#134E6F]">
+                      <Check className="w-3.5 h-3.5 shrink-0" />
+                      <span>Quote after site inspection • Inverter & mobile ready</span>
+                    </div>
+                  </div>
+
+                  {/* Jumia-style Collapsible Details Drawer (kept in DOM) */}
+                  <AccordionDrawer
+                    id={`pkg-details-${pkg.id}`}
+                    isOpen={isExpanded}
+                    onToggle={() => togglePackage(pkg.id)}
+                    buttonClassName="px-4 py-3"
+                    contentClassName="px-4 pb-4 pt-2 border-t border-[#CBD5E1]/70 space-y-4"
+                    header={
+                      <span className="text-xs font-bold text-[#0F1E36] uppercase tracking-wider">
+                        {isExpanded ? "Hide Full Specifications" : "View Full Specifications"}
+                      </span>
+                    }
+                  >
+                    {/* Pricing Policy Card */}
+                    <div className="p-3 bg-white border border-[#CBD5E1] rounded-lg text-xs text-slate-700">
+                      <p className="font-semibold text-[#0F1E36]">Pricing Policy:</p>
                       <p className="text-slate-600 mt-0.5">
                         Itemized quote provided after physical site inspection. No uninspected phone estimates.
                       </p>
                     </div>
 
-                    {/* Detailed Specifications List */}
-                    <div className="mt-6 pt-5 border-t border-[#E2E8F0] space-y-2.5">
-                      <p className="text-xs uppercase font-bold text-[#0F1E36] tracking-wider">
-                        Package Specifications:
+                    {/* Full Technical Specifications List */}
+                    <div className="space-y-2">
+                      <p className="text-[11px] uppercase font-bold text-[#0F1E36] tracking-wider">
+                        Included Hardware & Power Specs:
                       </p>
-                      <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+                      <ul className="space-y-2 text-xs text-slate-700">
                         {pkg.specs.map((spec, idx) => (
                           <li key={idx} className="flex items-start gap-2">
-                            <Check className="w-4 h-4 text-[#134E6F] shrink-0 mt-0.5" />
+                            <Check className="w-3.5 h-3.5 text-[#134E6F] shrink-0 mt-0.5" />
                             <span>{spec}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
-                  </div>
-
-                  {/* Survey Button at bottom */}
-                  <div className="mt-8 pt-5 border-t border-[#E2E8F0]">
-                    <SurveyButton
-                      variant="primary"
-                      className="w-full text-center"
-                      text="Request a Site Survey"
-                    />
-                  </div>
+                  </AccordionDrawer>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Bottom Guarantee Banner */}
-        <div className="mt-12 p-4 sm:p-6 bg-[#F4F7FA] border border-[#CBD5E1] rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-center sm:text-left">
-            <div className="w-10 h-10 rounded-lg bg-[#E2E8F0] border border-[#CBD5E1] flex items-center justify-center shrink-0">
-              <Info className="w-5 h-5 text-[#0F1E36]" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-[#0F1E36]">Need a custom security configuration?</p>
-              <p className="text-xs text-slate-600 mt-0.5">
-                We design multi-compound links, PTZ cameras, and solar perimeter systems for large commercial properties.
-              </p>
-            </div>
+        {/* Concise Custom Configuration Note */}
+        <div className="mt-10 p-4 sm:p-5 bg-[#F4F7FA] border border-[#CBD5E1] rounded-xl flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-[#E2E8F0] border border-[#CBD5E1] flex items-center justify-center shrink-0">
+            <Info className="w-4 h-4 text-[#0F1E36]" />
           </div>
-          <SurveyButton variant="primary" text="Request a Site Survey" />
+          <div>
+            <p className="text-xs sm:text-sm font-bold text-[#0F1E36]">
+              Custom multi-compound, PTZ, and solar perimeter configurations available
+            </p>
+            <p className="text-xs text-slate-600 mt-0.5">
+              Every property setup is finalized during our in-person engineering site survey in Benin City.
+            </p>
+          </div>
         </div>
 
       </div>

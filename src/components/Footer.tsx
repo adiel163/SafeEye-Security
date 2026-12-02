@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { MapPin, Clock, Users, ClipboardCheck } from "lucide-react";
 
@@ -46,23 +47,21 @@ export const Footer: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-[#1E3A66]">
           
-          {/* Brand Info */}
+          {/* Logo-Only Brand Mark + Description */}
           <div className="md:col-span-2 space-y-3.5">
-            <div className="flex items-center gap-3 text-white">
+            <Link
+              href="/"
+              aria-label="SafeEye Security — Back to home"
+              className="inline-block focus:outline-none focus:ring-2 focus:ring-[#CBD5E1] rounded-xl"
+            >
               <Image
                 src="/images/safeeye-logo.jpg"
                 alt="SafeEye Security — Advanced CCTV Solutions"
-                width={52}
-                height={52}
-                className="w-12 h-12 rounded-xl object-cover border border-[#94A3B8]/40 shadow-sm shrink-0"
+                width={64}
+                height={64}
+                className="w-16 h-16 rounded-xl object-cover border border-[#94A3B8]/40 shadow-sm shrink-0"
               />
-              <div>
-                <span className="text-xl font-black text-white block leading-tight">{siteConfig.businessName}</span>
-                <span className="text-[10px] font-semibold uppercase tracking-widest text-[#94A3B8]">
-                  Advanced CCTV Solutions
-                </span>
-              </div>
-            </div>
+            </Link>
             <p className="text-xs sm:text-sm text-slate-300 max-w-md leading-relaxed">
               Professional CCTV surveillance systems and automatic gate motors for residences, retail stores, and churches in {siteConfig.area}, Edo State.
             </p>
@@ -78,24 +77,24 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm">
               <li>
-                <a href="#packages" className="hover:text-white transition">Installation Packages</a>
+                <Link href="/packages" className="hover:text-white transition">Installation Packages</Link>
               </li>
               <li>
-                <a href="#how-it-works" className="hover:text-white transition">4-Step Process</a>
+                <Link href="/packages#how-it-works" className="hover:text-white transition">4-Step Process</Link>
               </li>
               <li>
-                <a href="#faq" className="hover:text-white transition">Frequently Asked Questions</a>
+                <Link href="/#faq" className="hover:text-white transition">Frequently Asked Questions</Link>
               </li>
               <li>
-                <a href="#past-installs" className="hover:text-white transition">Service Showcases</a>
+                <Link href="/#past-installs" className="hover:text-white transition">Service Showcases</Link>
               </li>
               <li>
-                <a href="#location" className="hover:text-white transition">Benin City Coverage</a>
+                <Link href="/#location" className="hover:text-white transition">Benin City Coverage</Link>
               </li>
               <li className="pt-2 border-t border-[#1E3A66]">
-                <a href="/surveys" className="text-[#94A3B8] hover:text-white transition text-xs">
+                <Link href="/surveys" className="text-[#94A3B8] hover:text-white transition text-xs">
                   Portal: View Survey Enquiries
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
