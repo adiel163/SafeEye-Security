@@ -9,12 +9,18 @@ import {
   MapPin,
   Building,
   Phone,
+  Mail,
   User,
   Wrench,
+  Calendar,
   MessageSquare,
   AlertCircle,
+  AlertTriangle,
   ExternalLink,
 } from "lucide-react";
+
+const SURVEY_WEBHOOK_URL =
+  "https://safeeysecurity.app.n8n.cloud/webhook-test/survey-request";
 
 interface SurveyModalProps {
   isOpen: boolean;
@@ -24,15 +30,20 @@ interface SurveyModalProps {
 export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => {
   const [fullName, setFullName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [email, setEmail] = useState("");
   const [location, setLocation] = useState("");
-  const [propertyType, setPropertyType] = useState<"Home" | "Shop" | "Church" | "Office" | "Other">("Home");
+  const [propertyType, setPropertyType] = useState<
+    "Home" | "Shop" | "Church" | "Office" | "Other"
+  >("Home");
   const [serviceNeeded, setServiceNeeded] = useState<
     "CCTV installation" | "Phone monitoring" | "Gate automation" | "Other"
   >("CCTV installation");
+  const [preferredDay, setPreferredDay] = useState("Earliest Available (Mon–Sat)");
   const [additionalMessage, setAdditionalMessage] = useState("");
+  const [urgent, setUrgent] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -53,41 +64,47 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
     setErrorMessage(null);
 
     try {
-      const res = await fetch("/api/survey", {
+      const res = await fetch(SURVEY_WEBHOOK_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
-          fullName,
-          phoneNumber,
-          location,
-          propertyType,
-          serviceNeeded,
-          additionalMessage,
+          name: fullName.trim(),
+          phone: phoneNumber.trim(),
+          email: email.trim(),
+          property_type: propertyType,
+          address: location.trim(),
+          service: serviceNeeded,
+          preferred_day: preferredDay,
+          message: additionalMessage.trim(),
+          urgent,
         }),
       });
 
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || "Failed to submit survey request. Please try again.");
+      if (!res.ok) {
+        throw new Error("Webhook request failed");
       }
 
-      setSubmittedRef(data.referenceNumber);
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Failed to submit request. Please try again.";
-      setErrorMessage(message);
+      setIsSubmitted(true);
+    } catch {
+      setErrorMessage("Something went wrong. Please call us directly.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const resetAndClose = () => {
-    setSubmittedRef(null);
+    setIsSubmitted(false);
     setFullName("");
     setPhoneNumber("");
+    setEmail("");
     setLocation("");
     setPropertyType("Home");
     setServiceNeeded("CCTV installation");
+    setPreferredDay("Earliest Available (Mon–Sat)");
     setAdditionalMessage("");
+    setUrgent(false);
     setErrorMessage(null);
     onClose();
   };
@@ -109,7 +126,7 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
           <X className="w-5 h-5" />
         </button>
 
-        {submittedRef ? (
+        {isSubmitted ? (
           /* SUCCESS STATE */
           <div className="py-4 text-center space-y-4">
             <div className="w-16 h-16 bg-[#F4F7FA] border border-[#CBD5E1] text-[#134E6F] rounded-full flex items-center justify-center mx-auto">
@@ -121,19 +138,19 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
             </h3>
 
             <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-              Thank you, <strong className="text-[#0F1E36]">{fullName}</strong>. SafeEye Security has logged your enquiry and our engineering technician will reach out via phone/WhatsApp to schedule your physical on-site inspection.
+              Thank you! Your site survey request has been received. Check your email for confirmation.
             </p>
 
-            {/* Reference & Summary Box */}
+            {/* Summary Box */}
             <div className="bg-[#F4F7FA] border border-[#CBD5E1] p-4 rounded-xl text-left space-y-2 text-xs">
-              <div className="flex items-center justify-between border-b border-[#CBD5E1] pb-2">
-                <span className="uppercase tracking-wider text-slate-500 font-bold">Booking Reference:</span>
-                <span className="font-mono font-black text-[#0F1E36] text-base">{submittedRef}</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2 text-slate-700 pt-1">
+              <div className="grid grid-cols-2 gap-2 text-slate-700">
                 <div>
                   <span className="text-slate-500 block">Contact:</span>
                   <span className="font-semibold text-[#0F1E36]">{phoneNumber}</span>
+                </div>
+                <div>
+                  <span className="text-slate-500 block">Email:</span>
+                  <span className="font-semibold text-[#0F1E36] break-all">{email}</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block">Service Needed:</span>
@@ -144,7 +161,11 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
                   <span className="font-semibold text-[#0F1E36]">{propertyType}</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block">Location:</span>
+                  <span className="text-slate-500 block">Preferred Day:</span>
+                  <span className="font-semibold text-[#0F1E36]">{preferredDay}</span>
+                </div>
+                <div>
+                  <span className="text-slate-500 block">Address:</span>
                   <span className="font-semibold text-[#0F1E36]">{location}</span>
                 </div>
               </div>
@@ -201,6 +222,7 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
                 </label>
                 <input
                   type="text"
+                  name="name"
                   required
                   placeholder="e.g. Osas Osagie"
                   value={fullName}
@@ -209,30 +231,50 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
                 />
               </div>
 
-              {/* 2. Phone / WhatsApp Number */}
-              <div>
-                <label className="block text-xs font-bold text-[#0F1E36] mb-1 flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-[#162B4D]" />
-                  Phone Number / WhatsApp Number <span className="text-red-600">*</span>
-                </label>
-                <input
-                  type="tel"
-                  required
-                  placeholder="e.g. 0801 234 5678"
-                  value={phoneNumber}
-                  onChange={(e) => setPhoneNumber(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-[#F4F7FA] border border-[#CBD5E1] rounded-lg text-[#0F1E36] placeholder-slate-400 text-sm focus:bg-white focus:border-[#162B4D] focus:outline-none focus:ring-1 focus:ring-[#162B4D]"
-                />
+              {/* 2 & 3. Phone and Email */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-[#0F1E36] mb-1 flex items-center gap-1.5">
+                    <Phone className="w-3.5 h-3.5 text-[#162B4D]" />
+                    Phone / WhatsApp <span className="text-red-600">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    required
+                    placeholder="e.g. 0801 234 5678"
+                    value={phoneNumber}
+                    onChange={(e) => setPhoneNumber(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-[#F4F7FA] border border-[#CBD5E1] rounded-lg text-[#0F1E36] placeholder-slate-400 text-sm focus:bg-white focus:border-[#162B4D] focus:outline-none focus:ring-1 focus:ring-[#162B4D]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#0F1E36] mb-1 flex items-center gap-1.5">
+                    <Mail className="w-3.5 h-3.5 text-[#162B4D]" />
+                    Email Address <span className="text-red-600">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="e.g. you@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-[#F4F7FA] border border-[#CBD5E1] rounded-lg text-[#0F1E36] placeholder-slate-400 text-sm focus:bg-white focus:border-[#162B4D] focus:outline-none focus:ring-1 focus:ring-[#162B4D]"
+                  />
+                </div>
               </div>
 
-              {/* 3. Property Location */}
+              {/* 4. Property Address / Location */}
               <div>
                 <label className="block text-xs font-bold text-[#0F1E36] mb-1 flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#162B4D]" />
-                  Property Location <span className="text-red-600">*</span>
+                  Property Address <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="text"
+                  name="address"
                   required
                   placeholder="e.g. Ikpoba Hill, GRA, or Upper Mission, Benin City"
                   value={location}
@@ -241,7 +283,7 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
                 />
               </div>
 
-              {/* 4 & 5. Property Type and Service Needed */}
+              {/* 5 & 6. Property Type and Service Needed */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#0F1E36] mb-1 flex items-center gap-1.5">
@@ -249,8 +291,13 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
                     Property Type <span className="text-red-600">*</span>
                   </label>
                   <select
+                    name="property_type"
                     value={propertyType}
-                    onChange={(e) => setPropertyType(e.target.value as any)}
+                    onChange={(e) =>
+                      setPropertyType(
+                        e.target.value as "Home" | "Shop" | "Church" | "Office" | "Other"
+                      )
+                    }
                     className="w-full px-3 py-2.5 bg-[#F4F7FA] border border-[#CBD5E1] rounded-lg text-[#0F1E36] text-sm focus:bg-white focus:border-[#162B4D] focus:outline-none focus:ring-1 focus:ring-[#162B4D] cursor-pointer"
                   >
                     <option value="Home">Home / Residence</option>
@@ -267,8 +314,17 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
                     Security Service Needed <span className="text-red-600">*</span>
                   </label>
                   <select
+                    name="service"
                     value={serviceNeeded}
-                    onChange={(e) => setServiceNeeded(e.target.value as any)}
+                    onChange={(e) =>
+                      setServiceNeeded(
+                        e.target.value as
+                          | "CCTV installation"
+                          | "Phone monitoring"
+                          | "Gate automation"
+                          | "Other"
+                      )
+                    }
                     className="w-full px-3 py-2.5 bg-[#F4F7FA] border border-[#CBD5E1] rounded-lg text-[#0F1E36] text-sm focus:bg-white focus:border-[#162B4D] focus:outline-none focus:ring-1 focus:ring-[#162B4D] cursor-pointer"
                   >
                     <option value="CCTV installation">CCTV installation</option>
@@ -279,13 +335,36 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
                 </div>
               </div>
 
-              {/* 6. Additional Message (Optional) */}
+              {/* 7. Preferred Survey Day */}
+              <div>
+                <label className="block text-xs font-bold text-[#0F1E36] mb-1 flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-[#162B4D]" />
+                  Preferred Day <span className="text-red-600">*</span>
+                </label>
+                <select
+                  name="preferred_day"
+                  value={preferredDay}
+                  onChange={(e) => setPreferredDay(e.target.value)}
+                  className="w-full px-3 py-2.5 bg-[#F4F7FA] border border-[#CBD5E1] rounded-lg text-[#0F1E36] text-sm focus:bg-white focus:border-[#162B4D] focus:outline-none focus:ring-1 focus:ring-[#162B4D] cursor-pointer"
+                >
+                  <option value="Earliest Available (Mon–Sat)">Earliest Available (Mon–Sat)</option>
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                </select>
+              </div>
+
+              {/* 8. Additional Message (Optional) */}
               <div>
                 <label className="block text-xs font-bold text-[#0F1E36] mb-1 flex items-center gap-1.5">
                   <MessageSquare className="w-3.5 h-3.5 text-[#162B4D]" />
                   Additional Message <span className="text-slate-500 font-normal">(optional)</span>
                 </label>
                 <textarea
+                  name="message"
                   rows={2}
                   placeholder="e.g. Specific gate width, number of entrances, or power backup preferences."
                   value={additionalMessage}
@@ -293,6 +372,23 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
                   className="w-full px-3.5 py-2 bg-[#F4F7FA] border border-[#CBD5E1] rounded-lg text-[#0F1E36] placeholder-slate-400 text-sm focus:bg-white focus:border-[#162B4D] focus:outline-none focus:ring-1 focus:ring-[#162B4D]"
                 />
               </div>
+
+              {/* 9. Urgent Break-in / Complaint Checkbox */}
+              <label className="flex items-start gap-2.5 p-3 bg-[#F4F7FA] border border-[#CBD5E1] rounded-lg cursor-pointer hover:border-[#94A3B8] transition">
+                <input
+                  type="checkbox"
+                  name="urgent"
+                  checked={urgent}
+                  onChange={(e) => setUrgent(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-[#CBD5E1] text-[#0F1E36] focus:ring-[#162B4D] cursor-pointer shrink-0"
+                />
+                <span className="text-xs text-[#0F1E36] leading-snug flex items-start gap-1.5">
+                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="font-bold">Urgent request:</strong> Recent break-in, attempted intrusion, or active security complaint
+                  </span>
+                </span>
+              </label>
 
               {/* Policy Banner (Business Rule) */}
               <div className="bg-[#F4F7FA] border border-[#CBD5E1] p-3 rounded-lg text-[11px] text-slate-600 leading-relaxed">
@@ -304,9 +400,9 @@ export const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose }) => 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#0F1E36] hover:bg-[#1E3A66] active:scale-[0.99] disabled:opacity-60 text-white font-bold py-3.5 px-6 rounded-lg transition shadow-sm flex items-center justify-center gap-2 cursor-pointer text-sm border border-[#162B4D]"
+                  className="w-full bg-[#0F1E36] hover:bg-[#1E3A66] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3.5 px-6 rounded-lg transition shadow-sm flex items-center justify-center gap-2 cursor-pointer text-sm border border-[#162B4D]"
                 >
-                  {isSubmitting ? "Submitting Request..." : "Request a Site Survey"}
+                  {isSubmitting ? "Sending..." : "Request a Site Survey"}
                 </button>
               </div>
 
