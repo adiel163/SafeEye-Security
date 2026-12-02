@@ -142,7 +142,7 @@ export const siteConfig = {
     },
     {
       question: "How do I get a price?",
-      answer: "We provide itemized quotes only after an in-person site survey. Every property in Benin City has unique wiring runs and mounting requirements. Tap Request a Site Survey to schedule an assessment.",
+      answer: "We provide itemized quotes only after an in-person site survey. Every property in Benin City has unique wiring runs and mounting requirements. Visit our Packages & Process page to request a site survey and schedule an assessment.",
     },
   ] as FaqItem[],
 

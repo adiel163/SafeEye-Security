@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { siteConfig } from "@/data/site";
-import { MapPin, Navigation, Check } from "lucide-react";
-import { SurveyButton } from "./SurveyButton";
+import { MapPin, Navigation, Check, ArrowRight } from "lucide-react";
 import { AccordionDrawer } from "./AccordionDrawer";
 
 export const Location: React.FC = () => {
@@ -108,14 +108,16 @@ export const Location: React.FC = () => {
 
               <div className="bg-[#162B4D] p-4 rounded-xl border border-[#94A3B8]/30 text-center">
                 <p className="text-xs text-[#E2E8F0] font-medium">
-                  Need a technician to inspect your compound this week?
+                  Explore our CCTV kits and 4-step Benin City installation process.
                 </p>
                 <div className="mt-3 flex justify-center">
-                  <SurveyButton
-                    variant="primary"
-                    text="Request a Site Survey"
-                    className="!bg-white !text-[#0F1E36] hover:!bg-[#E2E8F0] !border-[#CBD5E1]"
-                  />
+                  <Link
+                    href="/packages"
+                    className="inline-flex items-center justify-center gap-2 font-bold rounded-lg transition-all duration-200 bg-white text-[#0F1E36] hover:bg-[#E2E8F0] border border-[#CBD5E1] px-5 py-2.5 text-xs sm:text-sm shadow-sm whitespace-nowrap"
+                  >
+                    <span>Explore Packages &amp; Process</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  </Link>
                 </div>
               </div>
             </div>

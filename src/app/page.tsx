@@ -17,21 +17,21 @@ export default function HomePage() {
       <Header />
 
       <main className="flex-grow">
-        {/* 2. Hero with Value Proposition & Primary Site Survey CTA */}
+        {/* 2. Hero with Value Proposition */}
         <Hero />
 
         {/* 3. Concise Surveillance & Gate Automation Overview + Link to /packages */}
         <PastInstalls />
 
-        {/* 4. Collapsible FAQ Accordion */}
-        <FAQ />
-
-        {/* 5. Collapsible Benin City & Ikpoba Hill Service Coverage */}
+        {/* 4. Collapsible Benin City & Ikpoba Hill Service Coverage */}
         <Location />
       </main>
 
-      {/* 6. Logo-Only Footer with Operations Details */}
+      {/* 5. Logo-Only Dark Navy Footer with Operations Details */}
       <Footer />
+
+      {/* 6. Collapsible FAQ Section Placed After Footer on Home Page */}
+      <FAQ />
     </div>
   );
 }

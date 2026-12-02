@@ -1,8 +1,8 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { siteConfig } from "@/data/site";
-import { SurveyButton } from "./SurveyButton";
-import { Smartphone, Zap, ShieldCheck, MapPin, CheckCircle2 } from "lucide-react";
+import { Smartphone, Zap, ShieldCheck, MapPin, CheckCircle2, ArrowRight } from "lucide-react";
 
 export const Hero: React.FC = () => {
   return (
@@ -57,9 +57,15 @@ export const Hero: React.FC = () => {
               </div>
             </div>
 
-            {/* Primary Action Button */}
+            {/* Primary Navigation Action */}
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <SurveyButton variant="primary" text="Request a Site Survey" showSubtext={false} />
+              <Link
+                href="/packages"
+                className="inline-flex items-center justify-center font-bold rounded-lg transition-all duration-200 focus:outline-none focus:ring-4 active:scale-[0.98] bg-[#0F1E36] hover:bg-[#1E3A66] text-white px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base shadow-sm hover:shadow focus:ring-[#CBD5E1] border border-[#162B4D] whitespace-nowrap"
+              >
+                <span>View Packages &amp; Process</span>
+                <ArrowRight className="w-4 h-4 ml-2 opacity-85 shrink-0" />
+              </Link>
             </div>
 
             {/* Honest pricing policy note */}

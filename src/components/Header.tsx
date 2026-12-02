@@ -17,6 +17,8 @@ export const Header: React.FC = () => {
     { label: "Coverage Area", href: "/#location" },
   ];
 
+  const isHome = pathname === "/";
+
   return (
     <header className="sticky top-0 z-40 w-full transition-all bg-white border-b border-[#CBD5E1]">
       {/* Main Navbar sits flush at the very top */}
@@ -58,9 +60,9 @@ export const Header: React.FC = () => {
             })}
           </nav>
 
-          {/* CTA #1 + Mobile Menu Toggle */}
+          {/* CTA (hidden on Home /) + Mobile Menu Toggle */}
           <div className="flex items-center gap-2 shrink-0">
-            <SurveyButton variant="header" text="Request a Site Survey" />
+            {!isHome && <SurveyButton variant="header" text="Request a Site Survey" />}
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

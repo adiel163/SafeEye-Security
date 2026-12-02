@@ -13,7 +13,7 @@ export const FAQ: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="scroll-mt-24 py-14 sm:py-20 bg-white border-b border-[#E2E8F0]">
+    <section id="faq" className="scroll-mt-24 pt-14 pb-24 sm:py-20 bg-white border-t border-[#E2E8F0]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
