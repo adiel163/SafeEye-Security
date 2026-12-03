@@ -20,7 +20,8 @@ import {
 } from "lucide-react";
 
 const SURVEY_WEBHOOK_URL =
-  "https://safeeysecurity.app.n8n.cloud/webhook-test/survey-request";
+ 
+"https://safeeysecurity.app.n8n.cloud/webhook/survey-request":
 
 interface SurveyModalProps {
   isOpen: boolean;
