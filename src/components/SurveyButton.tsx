@@ -26,7 +26,7 @@ export const SurveyButton: React.FC<SurveyButtonProps> = ({
     primary:
       "bg-[#0F1E36] hover:bg-[#1E3A66] text-white px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base shadow-sm hover:shadow focus:ring-[#CBD5E1] border border-[#162B4D]",
     header:
-      "bg-[#0F1E36] hover:bg-[#1E3A66] text-white px-3 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm shadow-sm hover:shadow focus:ring-[#CBD5E1] border border-[#162B4D]",
+      "bg-[#0F1E36] hover:bg-[#1E3A66] text-white px-2.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm shadow-sm hover:shadow focus:ring-[#CBD5E1] border border-[#162B4D]",
     secondary:
       "bg-[#0F1E36] hover:bg-[#1E3A66] text-white px-5 sm:px-6 py-3 sm:py-3.5 text-sm sm:text-base shadow-sm hover:shadow focus:ring-[#CBD5E1] border border-[#162B4D]",
   };
@@ -54,7 +54,11 @@ export const SurveyButton: React.FC<SurveyButtonProps> = ({
       >
         <ClipboardCheck className="w-4 h-4 mr-1.5 sm:mr-2 opacity-85 shrink-0" />
         <span>{text || siteConfig.buttonText}</span>
-        <ArrowRight className="w-4 h-4 ml-1.5 opacity-85 transition-transform group-hover:translate-x-0.5 shrink-0" />
+        <ArrowRight
+          className={`w-4 h-4 ml-1.5 opacity-85 transition-transform group-hover:translate-x-0.5 shrink-0 ${
+            variant === "header" ? "hidden sm:block" : ""
+          }`}
+        />
       </a>
       {showSubtext && (
         <span className="text-xs text-slate-500 mt-2 font-medium">

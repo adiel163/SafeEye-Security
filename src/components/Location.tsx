@@ -10,14 +10,14 @@ export const Location: React.FC = () => {
   const [zonesOpen, setZonesOpen] = useState(false);
 
   return (
-    <section id="location" className="scroll-mt-24 py-14 sm:py-20 bg-white border-b border-[#E2E8F0]">
+    <section id="location" className="scroll-mt-24 py-16 sm:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           {/* Left Column: Location Details */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#F4F7FA] border border-[#CBD5E1] text-[#0F1E36] text-xs font-bold uppercase tracking-wider">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#F4F7FA] text-[#0F1E36] text-xs font-bold uppercase tracking-wider">
               <MapPin className="w-3.5 h-3.5 text-[#162B4D]" />
               <span>Operations Base & Field Coverage</span>
             </div>
@@ -36,24 +36,25 @@ export const Location: React.FC = () => {
               id="coverage-zones-drawer"
               isOpen={zonesOpen}
               onToggle={() => setZonesOpen(!zonesOpen)}
-              buttonClassName="px-4 py-3.5"
-              contentClassName="px-4 pb-4 pt-3 border-t border-[#CBD5E1]/70"
+              surface="on-white"
+              buttonClassName="px-4 sm:px-5 py-4"
+              contentClassName="px-4 sm:px-5 pb-4 sm:pb-5 pt-1"
               header={
                 <div className="flex items-center justify-between pr-2">
                   <span className="text-xs sm:text-sm font-bold text-[#0F1E36]">
                     View Benin City & Edo Coverage Areas
                   </span>
-                  <span className="text-[11px] font-semibold text-[#134E6F] bg-white border border-[#CBD5E1] px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-semibold text-[#134E6F] bg-white px-2.5 py-1 rounded-md">
                     {siteConfig.contactDetails.coverageZones.length} Active Zones
                   </span>
                 </div>
               }
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {siteConfig.contactDetails.coverageZones.map((zone, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2 bg-white border border-[#CBD5E1] px-3 py-2 rounded-lg text-xs font-medium text-[#0F1E36]"
+                    className="flex items-center gap-2 bg-white px-3.5 py-2.5 rounded-lg text-xs font-medium text-[#0F1E36]"
                   >
                     <Check className="w-3.5 h-3.5 text-[#134E6F] shrink-0" />
                     <span>{zone}</span>
@@ -63,7 +64,7 @@ export const Location: React.FC = () => {
             </AccordionDrawer>
 
             {/* Assessment Policy */}
-            <div className="bg-[#F4F7FA] border border-[#CBD5E1] p-4 rounded-xl text-xs text-slate-600 space-y-1">
+            <div className="bg-[#F4F7FA] border border-[#CBD5E1] p-4 sm:p-5 rounded-xl text-xs text-slate-600 space-y-1.5">
               <p className="font-bold text-[#0F1E36]">
                 Official On-Site Inspection Policy:
               </p>
@@ -77,7 +78,7 @@ export const Location: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="bg-[#0F1E36] text-white rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl border border-[#1E3A66]">
               <div className="flex items-start gap-4">
-                <div className="p-3 bg-[#162B4D] text-[#CBD5E1] border border-[#94A3B8]/40 rounded-xl shadow-md shrink-0">
+                <div className="p-3 bg-[#162B4D] text-[#CBD5E1] rounded-xl shrink-0">
                   <Navigation className="w-6 h-6" />
                 </div>
                 <div>
@@ -106,7 +107,7 @@ export const Location: React.FC = () => {
                 </div>
               </div>
 
-              <div className="bg-[#162B4D] p-4 rounded-xl border border-[#94A3B8]/30 text-center">
+              <div className="bg-[#162B4D] p-5 rounded-xl text-center">
                 <p className="text-xs text-[#E2E8F0] font-medium">
                   Explore our CCTV kits and 4-step Benin City installation process.
                 </p>

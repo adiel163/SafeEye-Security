@@ -21,7 +21,7 @@ export default function PackagesPage() {
 
       <main className="flex-grow">
         {/* Subpage Top Banner & Breadcrumb */}
-        <section className="bg-[#F4F7FA] border-b border-[#CBD5E1] py-8 sm:py-12">
+        <section className="bg-[#F4F7FA] py-10 sm:py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <Link
               href="/"
@@ -31,8 +31,8 @@ export default function PackagesPage() {
               <span>Back to Home</span>
             </Link>
 
-            <div className="max-w-3xl space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white border border-[#CBD5E1] text-[#0F1E36] text-xs font-bold uppercase tracking-wider">
+            <div className="max-w-3xl space-y-2.5">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white text-[#0F1E36] text-xs font-bold uppercase tracking-wider">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#162B4D]" />
                 <span>Packages & Engineering Workflow</span>
               </div>
@@ -53,7 +53,7 @@ export default function PackagesPage() {
         <ProcessTimeline />
 
         {/* Closing Survey CTA Section (#2 on /packages) */}
-        <section className="py-12 sm:py-16 bg-white border-b border-[#E2E8F0]">
+        <section className="py-14 sm:py-20 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-[#0F1E36] text-white rounded-2xl p-6 sm:p-10 border border-[#1E3A66] shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
               <div className="text-center sm:text-left space-y-1.5">

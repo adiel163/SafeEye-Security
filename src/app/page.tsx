@@ -25,13 +25,13 @@ export default function HomePage() {
 
         {/* 4. Collapsible Benin City & Ikpoba Hill Service Coverage */}
         <Location />
+
+        {/* 5. Collapsible FAQ Section Placed Right Above Footer */}
+        <FAQ />
       </main>
 
-      {/* 5. Logo-Only Dark Navy Footer with Operations Details */}
+      {/* 6. Logo-Only Dark Navy Footer with Operations Details */}
       <Footer />
-
-      {/* 6. Collapsible FAQ Section Placed After Footer on Home Page */}
-      <FAQ />
     </div>
   );
 }

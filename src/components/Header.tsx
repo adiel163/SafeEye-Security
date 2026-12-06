@@ -23,20 +23,34 @@ export const Header: React.FC = () => {
     <header className="sticky top-0 z-40 w-full transition-all bg-white border-b border-[#CBD5E1]">
       {/* Main Navbar sits flush at the very top */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-3">
-          {/* Logo-Only Brand Home Link (text already inside logo asset) */}
+        <div className="flex items-center justify-between h-20 gap-2 sm:gap-3">
+          {/* Brand Home Link: compact icon + wordmark on mobile (< sm), full mark on sm+ */}
           <Link
             href="/"
             aria-label="SafeEye Security — Home"
             className="inline-flex items-center focus:outline-none focus:ring-2 focus:ring-[#162B4D] rounded-lg shrink-0"
           >
+            <span className="inline-flex sm:hidden items-center gap-1.5">
+              <Image
+                src="/images/safeeye-icon.jpg"
+                alt=""
+                width={32}
+                height={32}
+                priority
+                className="w-8 h-8 rounded-lg object-cover border border-[#CBD5E1] shadow-xs shrink-0"
+              />
+              <span className="text-[13px] font-black tracking-tight leading-none whitespace-nowrap">
+                <span className="text-[#0F1E36]">SAFE</span>
+                <span className="text-[#134E6F]">EYE</span>
+              </span>
+            </span>
             <Image
               src="/images/safeeye-logo.jpg"
               alt="SafeEye Security — Advanced CCTV Solutions"
               width={64}
               height={64}
               priority
-              className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg object-cover border border-[#CBD5E1] shadow-xs shrink-0"
+              className="hidden sm:block w-14 h-14 rounded-lg object-cover border border-[#CBD5E1] shadow-xs shrink-0"
             />
           </Link>
 

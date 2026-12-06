@@ -9,6 +9,7 @@ interface AccordionDrawerProps {
   onToggle: () => void;
   header: React.ReactNode;
   children: React.ReactNode;
+  surface?: "on-white" | "on-light";
   className?: string;
   buttonClassName?: string;
   contentClassName?: string;
@@ -25,17 +26,28 @@ export const AccordionDrawer: React.FC<AccordionDrawerProps> = ({
   onToggle,
   header,
   children,
+  surface = "on-white",
   className = "",
   buttonClassName = "",
   contentClassName = "",
 }) => {
+  const containerSurface =
+    surface === "on-light"
+      ? isOpen
+        ? "bg-white shadow-xs"
+        : "bg-white hover:bg-white/90 shadow-2xs"
+      : isOpen
+        ? "bg-[#F4F7FA]"
+        : "bg-[#F4F7FA] hover:bg-[#E2E8F0]/60";
+
+  const chevronClosedSurface =
+    surface === "on-light"
+      ? "bg-[#F4F7FA] text-[#162B4D]"
+      : "bg-white text-[#162B4D]";
+
   return (
     <div
-      className={`rounded-xl border transition-colors duration-200 ${
-        isOpen
-          ? "bg-[#F4F7FA] border-[#94A3B8] shadow-2xs"
-          : "bg-white border-[#CBD5E1] hover:border-[#94A3B8]"
-      } ${className}`}
+      className={`rounded-xl transition-colors duration-200 ${containerSurface} ${className}`}
     >
       <button
         type="button"
@@ -49,7 +61,7 @@ export const AccordionDrawer: React.FC<AccordionDrawerProps> = ({
           className={`p-1.5 rounded-md transition-all duration-200 shrink-0 ${
             isOpen
               ? "rotate-180 bg-[#0F1E36] text-white"
-              : "bg-[#F4F7FA] text-[#162B4D] border border-[#CBD5E1]"
+              : chevronClosedSurface
           }`}
         >
           <ChevronDown className="w-4 h-4" />

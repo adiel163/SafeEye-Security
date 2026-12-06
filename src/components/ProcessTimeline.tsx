@@ -26,24 +26,24 @@ export const ProcessTimeline: React.FC = () => {
   ];
 
   return (
-    <section id="how-it-works" className="scroll-mt-24 py-14 sm:py-20 bg-[#F4F7FA] border-b border-[#E2E8F0]">
+    <section id="how-it-works" className="scroll-mt-24 py-16 sm:py-24 bg-[#F4F7FA]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white border border-[#CBD5E1] text-[#0F1E36] text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white text-[#0F1E36] text-xs font-bold uppercase tracking-wider mb-3.5">
             <span>Engineering Standard</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0F1E36] tracking-tight">
             Our 4-Step Installation Process
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base mt-2.5 leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
             Tap any phase below to see how SafeEye Security delivers neat, dependable installations across Benin City.
           </p>
         </div>
 
         {/* 4-Step Collapsible Accordion List */}
-        <div className="space-y-3">
+        <div className="space-y-4">
           {siteConfig.processTimeline.map((step, idx) => {
             const isOpen = Boolean(expandedSteps[step.number]);
             return (
@@ -52,14 +52,15 @@ export const ProcessTimeline: React.FC = () => {
                 id={`process-step-${step.number}`}
                 isOpen={isOpen}
                 onToggle={() => toggleStep(step.number)}
-                buttonClassName="px-4 sm:px-6 py-4"
-                contentClassName="px-4 sm:px-6 pb-5 pt-2.5 border-t border-[#CBD5E1]/70"
+                surface="on-light"
+                buttonClassName="px-4 sm:px-6 py-4 sm:py-5"
+                contentClassName="px-4 sm:px-6 pb-5 pt-1"
                 header={
                   <div className="flex items-center gap-3.5">
                     <span className="text-lg sm:text-xl font-black text-[#94A3B8] tabular-nums w-7 shrink-0">
                       {step.number}
                     </span>
-                    <div className="w-9 h-9 rounded-lg bg-[#F4F7FA] border border-[#CBD5E1] flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-[#F4F7FA] flex items-center justify-center shrink-0">
                       {stepIcons[idx]}
                     </div>
                     <div className="min-w-0">
@@ -77,7 +78,7 @@ export const ProcessTimeline: React.FC = () => {
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {step.description}
                   </p>
-                  <div className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#162B4D] bg-white border border-[#CBD5E1] px-2.5 py-1 rounded-md">
+                  <div className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#162B4D] bg-[#F4F7FA] px-2.5 py-1 rounded-md">
                     <span>Phase {step.number}</span>
                     <span className="text-[#94A3B8]">•</span>
                     <span>Benin City On-Site</span>

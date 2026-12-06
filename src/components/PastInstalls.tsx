@@ -1,10 +1,46 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { Camera, Info, Home, Building2, ShieldCheck, Check, ArrowRight } from "lucide-react";
 import { AccordionDrawer } from "./AccordionDrawer";
+
+const galleryItems = [
+  {
+    id: "dvr-rack",
+    src: "/images/gallery-dvr-rack.jpg",
+    alt: "Illustrative example of a neat wall-mounted CCTV DVR/NVR rack cabinet with organized cabling and inverter backup",
+    tag: "Control & Backup",
+    title: "DVR Rack & Power Backup",
+    caption: "Organized wall cabinet termination paired with inverter backup.",
+  },
+  {
+    id: "conduit-wiring",
+    src: "/images/gallery-conduit-wiring.jpg",
+    alt: "Illustrative example of concealed exterior grey PVC conduit piping and weatherproof junction box beside a bullet CCTV camera",
+    tag: "Workmanship",
+    title: "Neat Conduit Wiring",
+    caption: "Level PVC conduit runs into sealed IP66 weatherproof boxes.",
+  },
+  {
+    id: "night-vision",
+    src: "/images/gallery-night-vision.jpg",
+    alt: "Illustrative example of clear infrared and low-light night vision compound surveillance overlooking a residential gate",
+    tag: "24/7 Clarity",
+    title: "Night Vision Compound View",
+    caption: "Clear infrared and low-light coverage along gates and fence lines.",
+  },
+  {
+    id: "church-shop",
+    src: "/images/gallery-church-shop.jpg",
+    alt: "Illustrative example of a security technician mounting a dome CCTV camera under a Nigerian church and retail plaza entrance canopy",
+    tag: "Commercial & Church",
+    title: "Church & Shop Installation",
+    caption: "Discrete dome and bullet mounting for entrances and parking.",
+  },
+];
 
 export const PastInstalls: React.FC = () => {
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
@@ -53,26 +89,57 @@ export const PastInstalls: React.FC = () => {
   ];
 
   return (
-    <section id="past-installs" className="scroll-mt-24 py-14 sm:py-20 bg-[#F4F7FA] border-b border-[#E2E8F0]">
+    <section id="past-installs" className="scroll-mt-24 py-16 sm:py-24 bg-[#F4F7FA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white border border-[#CBD5E1] text-[#0F1E36] text-xs font-bold uppercase tracking-wider mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white text-[#0F1E36] text-xs font-bold uppercase tracking-wider mb-3.5">
             <Camera className="w-3.5 h-3.5 text-[#162B4D]" />
             <span>Service Overview</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0F1E36] tracking-tight">
             Surveillance & Gate Automation Solutions
           </h2>
-          <div className="mt-3 inline-flex items-center gap-2 bg-white border border-[#CBD5E1] px-4 py-2 rounded-lg text-xs text-slate-600 shadow-2xs">
+          <div className="mt-4 inline-flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-xl text-xs text-slate-600">
             <Info className="w-4 h-4 text-[#162B4D] shrink-0" />
             <span>{siteConfig.disclaimers.gallery}</span>
           </div>
         </div>
 
+        {/* Illustrative 4-Card Workmanship & Environment Gallery */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 mb-10">
+          {galleryItems.map((photo) => (
+            <div
+              key={photo.id}
+              className="bg-white rounded-xl overflow-hidden shadow-xs hover:shadow-sm transition-shadow flex flex-col"
+            >
+              <div className="relative aspect-[4/3] bg-[#E2E8F0]">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="p-4 flex-1 flex flex-col">
+                <span className="text-[10px] font-bold text-[#134E6F] uppercase tracking-wider">
+                  {photo.tag}
+                </span>
+                <h3 className="text-sm font-bold text-[#0F1E36] mt-0.5 leading-snug">
+                  {photo.title}
+                </h3>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  {photo.caption}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
         {/* Clean Text & Collapsible Dropdown Grid (No Duplicate Images) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 items-start">
           {solutionItems.map((item) => {
             const Icon = item.icon;
             const isOpen = !!expandedItems[item.id];
@@ -80,13 +147,13 @@ export const PastInstalls: React.FC = () => {
             return (
               <div
                 key={item.id}
-                className="bg-white rounded-xl border border-[#CBD5E1] p-5 sm:p-6 shadow-xs hover:border-[#94A3B8] transition-colors flex flex-col gap-4"
+                className="bg-white rounded-xl p-6 sm:p-7 shadow-xs transition-shadow hover:shadow-sm flex flex-col gap-4"
               >
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-[#F4F7FA] border border-[#CBD5E1] flex items-center justify-center shrink-0">
+                <div className="flex items-start gap-3.5 md:min-h-[4.25rem]">
+                  <div className="w-10 h-10 rounded-lg bg-[#F4F7FA] flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5 text-[#0F1E36]" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] font-bold text-[#134E6F] uppercase tracking-wider block">
                       {item.category}
                     </span>
@@ -96,7 +163,7 @@ export const PastInstalls: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed md:min-h-[3.75rem]">
                   {item.subtitle}
                 </p>
 
@@ -104,8 +171,9 @@ export const PastInstalls: React.FC = () => {
                   id={`solution-${item.id}`}
                   isOpen={isOpen}
                   onToggle={() => toggleItem(item.id)}
-                  buttonClassName="px-3.5 py-2.5"
-                  contentClassName="px-3.5 pb-3.5 pt-2.5 border-t border-[#CBD5E1]/70"
+                  surface="on-white"
+                  buttonClassName="px-4 py-3 min-h-[48px]"
+                  contentClassName="px-4 pb-4 pt-1"
                   header={
                     <span className="text-xs font-bold text-[#0F1E36] uppercase tracking-wider">
                       {isOpen ? "Hide Layout Highlights" : "View Layout Highlights"}
@@ -127,7 +195,7 @@ export const PastInstalls: React.FC = () => {
         </div>
 
         {/* Dedicated /packages CTA Banner */}
-        <div className="mt-10 p-5 sm:p-6 bg-white border border-[#CBD5E1] rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+        <div className="mt-12 p-6 sm:p-8 bg-white rounded-xl flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
           <div className="text-center sm:text-left">
             <h3 className="text-sm sm:text-base font-bold text-[#0F1E36]">
               Explore Full Packages & 4-Step Installation Process

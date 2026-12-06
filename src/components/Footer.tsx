@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
         {/* Operations & Field Dispatch Info Bar */}
         <div className="mb-10 pb-8 border-b border-[#1E3A66]">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="flex items-start gap-3 p-3.5 rounded-lg bg-[#162B4D]/80 border border-[#1E3A66]">
+            <div className="flex items-start gap-3 p-4 rounded-xl bg-[#162B4D]/80">
               <MapPin className="w-4 h-4 text-[#CBD5E1] shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-bold text-white">Operations Base</p>
@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3.5 rounded-lg bg-[#162B4D]/80 border border-[#1E3A66]">
+            <div className="flex items-start gap-3 p-4 rounded-xl bg-[#162B4D]/80">
               <Users className="w-4 h-4 text-[#CBD5E1] shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-bold text-white">Target Clients</p>
@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3.5 rounded-lg bg-[#162B4D]/80 border border-[#1E3A66]">
+            <div className="flex items-start gap-3 p-4 rounded-xl bg-[#162B4D]/80">
               <Clock className="w-4 h-4 text-[#CBD5E1] shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-bold text-white">Operating Hours</p>
@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3.5 rounded-lg bg-[#162B4D]/80 border border-[#1E3A66]">
+            <div className="flex items-start gap-3 p-4 rounded-xl bg-[#162B4D]/80">
               <ClipboardCheck className="w-4 h-4 text-[#CBD5E1] shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-bold text-[#CBD5E1]">Zero Online Guesswork</p>

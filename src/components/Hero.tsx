@@ -6,7 +6,7 @@ import { Smartphone, Zap, ShieldCheck, MapPin, CheckCircle2, ArrowRight } from "
 
 export const Hero: React.FC = () => {
   return (
-    <section className="relative bg-white pt-8 pb-16 lg:pt-14 lg:pb-20 border-b border-[#E2E8F0]">
+    <section className="relative bg-white pt-10 pb-16 lg:pt-16 lg:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
@@ -14,7 +14,7 @@ export const Hero: React.FC = () => {
           <div className="lg:col-span-7 space-y-6 text-left">
             
             {/* Top pill badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#F4F7FA] border border-[#CBD5E1] text-[#0F1E36] text-xs sm:text-sm font-semibold">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#F4F7FA] text-[#0F1E36] text-xs sm:text-sm font-semibold">
               <span className="w-2 h-2 rounded-full bg-[#162B4D]"></span>
               <span>Based in {siteConfig.area}</span>
               <span className="text-[#94A3B8]">|</span>
@@ -31,28 +31,28 @@ export const Hero: React.FC = () => {
             </p>
 
             {/* 3 Real Local Trust Badges */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#F4F7FA] border border-[#CBD5E1] shadow-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+              <div className="flex items-start gap-3 p-3.5 sm:p-4 rounded-xl bg-[#F4F7FA]">
                 <ShieldCheck className="w-5 h-5 text-[#162B4D] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs font-bold text-[#0F1E36] leading-tight">Benin City & Edo Coverage</p>
-                  <p className="text-[11px] text-slate-600 mt-0.5">Ikpoba Hill, GRA, Uselu & more</p>
+                  <p className="text-[11px] text-slate-600 mt-1">Ikpoba Hill, GRA, Uselu & more</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#F4F7FA] border border-[#CBD5E1] shadow-xs">
+              <div className="flex items-start gap-3 p-3.5 sm:p-4 rounded-xl bg-[#F4F7FA]">
                 <Zap className="w-5 h-5 text-[#162B4D] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs font-bold text-[#0F1E36] leading-tight">Solar & Inverter Ready</p>
-                  <p className="text-[11px] text-slate-600 mt-0.5">Records through power outages</p>
+                  <p className="text-[11px] text-slate-600 mt-1">Records through power outages</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#F4F7FA] border border-[#CBD5E1] shadow-xs">
+              <div className="flex items-start gap-3 p-3.5 sm:p-4 rounded-xl bg-[#F4F7FA]">
                 <Smartphone className="w-5 h-5 text-[#162B4D] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs font-bold text-[#0F1E36] leading-tight">Mobile Phone Live View</p>
-                  <p className="text-[11px] text-slate-600 mt-0.5">Watch live anywhere on phone</p>
+                  <p className="text-[11px] text-slate-600 mt-1">Watch live anywhere on phone</p>
                 </div>
               </div>
             </div>
@@ -77,8 +77,8 @@ export const Hero: React.FC = () => {
 
           {/* Right Column: Hero Image with Corporate Framing */}
           <div className="lg:col-span-5">
-            <div className="bg-[#F4F7FA] p-2.5 rounded-xl border border-[#CBD5E1] shadow-md">
-              <div className="relative rounded-lg overflow-hidden aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] bg-[#E2E8F0]">
+            <div className="bg-[#F4F7FA] p-3 rounded-2xl shadow-sm">
+              <div className="relative rounded-xl overflow-hidden aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] bg-[#E2E8F0]">
                 <Image
                   src="/images/hero.jpg"
                   alt="Illustrative view of weatherproof outdoor CCTV camera installation for a residential compound in Benin City"
